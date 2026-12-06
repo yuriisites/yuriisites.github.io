@@ -27,6 +27,7 @@
 
   header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
   .logo{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:800;font-size:15.5px;color:var(--ink);text-decoration:none}
+  .logo .sep{color:var(--mut);font-weight:600;margin:0 2px}
   .logo i{width:28px;height:28px;border-radius:8px;background:var(--ink);position:relative;flex:none}
   .logo i::after{content:"";position:absolute;inset:7px 7px 11px;border-radius:3px;background:#fff;box-shadow:0 6px 0 -2px var(--acc)}
   .top a.small{font-size:14px;font-weight:700;color:var(--acc);text-decoration:none;padding:13px 6px;min-height:44px;display:inline-flex;align-items:center}
@@ -47,12 +48,14 @@
   .btn-line:hover{background:var(--ink);color:#fff}
   .note{margin-top:12px;font-size:13.5px;line-height:1.45;color:var(--mut)}
 
-  .phones{position:relative;max-width:420px;margin:0 auto;width:100%;aspect-ratio:1/.9}
-  .ph{position:absolute;top:0;width:40%;border-radius:22px;overflow:hidden;border:5px solid #141414;background:#141414;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
-  .ph img{width:100%;aspect-ratio:375/680;object-fit:cover;object-position:top;border-radius:18px}
-  .ph.a{left:30%;z-index:3;top:0}
-  .ph.b{left:4%;transform:rotate(-7deg);top:8%;z-index:2}
-  .ph.c{left:56%;transform:rotate(7deg);top:8%;z-index:1}
+  .phones{position:relative;max-width:460px;margin:0 auto;width:100%;aspect-ratio:1/.82}
+  .ph{position:absolute;top:6%;width:34%;border-radius:20px;overflow:hidden;border:4px solid #141414;background:#141414;box-shadow:0 18px 36px -18px rgba(0,0,0,.5);transition:transform .2s,box-shadow .2s;display:block}
+  .ph img{width:100%;aspect-ratio:375/680;object-fit:cover;object-position:top;border-radius:16px}
+  .ph.p1{left:0;transform:rotate(-8deg);top:12%;z-index:1}
+  .ph.p2{left:21%;transform:rotate(-2.5deg);top:3%;z-index:2}
+  .ph.p3{left:45%;transform:rotate(2.5deg);top:3%;z-index:3}
+  .ph.p4{left:66%;transform:rotate(8deg);top:12%;z-index:2}
+  .ph:hover,.ph:focus-visible{transform:translateY(-6px) rotate(0);z-index:5;box-shadow:0 24px 44px -18px rgba(0,0,0,.6)}
   .phones figcaption{position:absolute;left:0;right:0;bottom:-2px;text-align:center;font-size:12px;color:var(--mut)}
 
   /* формати */
@@ -67,9 +70,11 @@
   /* концепти */
   .cases{margin-top:20px;display:grid;gap:16px}
   .case{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
-  .case .shot{background:linear-gradient(160deg,#eceae4,#f7f6f2);padding:22px 0 0;display:flex;justify-content:center;height:300px;overflow:hidden}
+  .case .shot{text-decoration:none;background:linear-gradient(160deg,#eceae4,#f7f6f2);padding:22px 0 0;display:flex;justify-content:center;height:300px;overflow:hidden}
   .case .frame{width:200px;border-radius:26px 26px 0 0;border:6px solid #141414;border-bottom:0;background:#141414;overflow:hidden;align-self:flex-start}
   .case .frame img{width:100%;border-radius:20px 20px 0 0}
+  .case .frame{transition:transform .2s}
+  .case .shot:hover .frame{transform:translateY(-4px)}
   .case .body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
   .tags{display:flex;flex-wrap:wrap;gap:6px}
   .tags span{font-size:12px;font-weight:700;border-radius:99px;padding:4px 10px;background:var(--tag);color:var(--ink)}
@@ -92,15 +97,9 @@
 
   /* FAQ */
   .faq{margin-top:20px;display:grid;gap:10px}
-  .faq details{background:var(--card);border:1px solid var(--line);border-radius:16px}
-  .faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:17px 18px;font-weight:700;font-size:16px;line-height:1.35}
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary span{flex:1}
-  .faq summary i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--tag);position:relative;transition:transform .2s}
-  .faq summary i::before,.faq summary i::after{content:"";position:absolute;left:8px;right:8px;top:13px;height:2px;background:var(--ink);border-radius:1px}
-  .faq summary i::after{transform:rotate(90deg);transition:transform .2s}
-  .faq details[open] summary i::after{transform:rotate(0)}
-  .faq details p{padding:0 18px 18px;font-size:15px;line-height:1.55;color:var(--mut)}
+  .qa{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px 18px}
+  .qa h3{font-size:16.5px;line-height:1.35;font-weight:800}
+  .qa p{margin-top:6px;font-size:15px;line-height:1.55;color:var(--mut)}
 
   /* фінальний CTA */
   .final{margin-top:56px;background:var(--ink);color:#fff;border-radius:26px;padding:30px 20px;text-align:center}
@@ -121,12 +120,13 @@
     section{padding-top:80px}
     h1{font-size:50px}
     h2{font-size:36px}
-    .hero{grid-template-columns:1.05fr .95fr;padding-top:36px}
+    .hero{grid-template-columns:1.25fr .75fr;gap:40px;padding-top:36px}
     .btns{display:flex;flex-wrap:wrap}
     .btns .btn{white-space:nowrap}
     .formats{grid-template-columns:repeat(3,1fr)}
     .cases{grid-template-columns:repeat(2,1fr);gap:20px}
     .steps{grid-template-columns:repeat(2,1fr)}
+    .faq{grid-template-columns:repeat(3,1fr)}
     .price{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:28px}
     .price .btn{margin-top:0}
     .final{padding:48px 32px}
@@ -140,27 +140,28 @@
 
 <div class="wrap">
   <header class="top">
-    <a class="logo" href="#top" aria-label="На початок сторінки"><i aria-hidden="true"></i>Сторінки для бізнесу</a>
-    <a class="small js-tg" href="#contact">Написати</a>
+    <a class="logo" href="#top" aria-label="На початок сторінки"><i aria-hidden="true"></i><span>Юрій <span class="sep">·</span> сайти для бізнесу</span></a>
+    <a class="small js-tg" href="https://t.me/Yurii2026" target="_blank" rel="noopener">Написати</a>
   </header>
 
   <!-- Перший екран -->
   <div class="hero" id="top">
     <div>
-      <span class="kicker">Сайти та сторінки для малого бізнесу</span>
-      <h1>Покажіть клієнтам, що ви пропонуєте і як до вас звернутися</h1>
-      <p class="lead">Створюю лендинги, Taplink-сторінки та квізи для підприємців. Допоможу зрозуміло представити послуги, показати важливу інформацію й додати зручний спосіб зв’язку.</p>
+      <span class="kicker">Сайти для малого бізнесу</span>
+      <h1>Створюю лендинги, Taplink-сторінки та квізи для малого бізнесу</h1>
+      <p class="lead">Покажіть клієнтам, що ви пропонуєте і як до вас звернутися. Допоможу зрозуміло представити послуги, важливі умови й наступний крок для клієнта.</p>
       <div class="btns">
-        <a class="btn btn-acc js-tg" id="heroCta" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2.5L11 20l3.5-4.5L19 19z"/><path d="M9 13.5L21 4"/></svg>Обговорити проєкт у Telegram</a>
+        <a class="btn btn-acc js-tg" id="heroCta" href="https://t.me/Yurii2026" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2.5L11 20l3.5-4.5L19 19z"/><path d="M9 13.5L21 4"/></svg>Обговорити проєкт у Telegram</a>
         <a class="btn btn-line" href="#concepts">Переглянути концепти</a>
       </div>
       <p class="note">Вартість узгоджуємо в особистому листуванні після обговорення задачі.</p>
     </div>
-    <figure class="phones" aria-label="Екрани трьох концептів">
-      <div class="ph b"><img src="assets/preview-detailing.jpg" alt="Концепт лендингу для детейлінгу" width="600" height="1299"></div>
-      <div class="ph a"><img src="assets/preview-kviz.jpg" alt="Концепт квізу «Англійська з Марією»" width="600" height="1299"></div>
-      <div class="ph c"><img src="assets/preview-lak-i-lad.jpg" alt="Концепт Taplink-сторінки «Лак і лад»" width="600" height="1299"></div>
-      <figcaption>Демонстраційні концепти для вигаданих бізнесів</figcaption>
+    <figure class="phones">
+      <a class="ph p1" href="cases/detailing/index.html" aria-label="Відкрити концепт: Детейлінг у Дніпрі"><img src="assets/preview-detailing.jpg" alt="" width="600" height="1299"></a>
+      <a class="ph p2" href="cases/kavyarnya/index.html" aria-label="Відкрити концепт: «Крихта міста» — кав’ярня-пекарня"><img src="assets/preview-kavyarnya.jpg" alt="" width="600" height="1299"></a>
+      <a class="ph p3" href="cases/lak-i-lad/index.html" aria-label="Відкрити концепт: Taplink «Лак і лад»"><img src="assets/preview-lak-i-lad.jpg" alt="" width="600" height="1299"></a>
+      <a class="ph p4" href="cases/kviz/index.html" aria-label="Відкрити концепт: квіз «Англійська з Марією»"><img src="assets/preview-kviz.jpg" alt="" width="600" height="1299"></a>
+      <figcaption>Демонстраційні концепти для вигаданих бізнесів — натисніть, щоб відкрити</figcaption>
     </figure>
   </div>
 
@@ -171,7 +172,7 @@
       <article class="fmt">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M8 13h8M8 17h5"/></svg></div>
         <h3>Лендинг</h3>
-        <p>Для послуги, локального бізнесу чи окремої пропозиції. На сторінці можна зібрати опис, ціни, приклади, адресу та спосіб звернення.</p>
+        <p>Для презентації окремої послуги, локального бізнесу чи спеціальної пропозиції. На сторінці можна зібрати опис, ціни, приклади робіт, адресу та спосіб зв’язку.</p>
         <a href="#case-detailing">Приклади: детейлінг і кав’ярня →</a>
       </article>
       <article class="fmt">
@@ -192,39 +193,39 @@
   <!-- Концепти -->
   <section id="concepts">
     <h2>Подивіться, як можуть виглядати різні формати</h2>
-    <p class="lead">Це демонстраційні концепти для вигаданих бізнесів. Вони показують можливості форматів, а не є роботами для реальних клієнтів.</p>
+    <p class="lead">Це демонстраційні концепти для вигаданих бізнесів, а не проєкти реальних клієнтів.</p>
     <div class="cases">
       <article class="case" id="case-detailing">
-        <div class="shot"><div class="frame"><img src="assets/preview-detailing.jpg" alt="Перший екран концепту «Детейлінг у Дніпрі»" width="600" height="1299" loading="lazy"></div></div>
+        <a class="shot" href="cases/detailing/index.html" tabindex="-1" aria-hidden="true"><div class="frame"><img src="assets/preview-detailing.jpg" alt="Перший екран концепту «Детейлінг у Дніпрі»" width="600" height="1299" loading="lazy"></div></a>
         <div class="body">
-          <div class="tags"><span>Лендинг</span><span class="demo">Концепт</span></div>
+          <div class="tags"><span>Лендинг</span> <span class="demo">Концепт</span></div>
           <h3>Детейлінг у Дніпрі</h3>
           <p>Лендинг для автостудії: послуги, орієнтовні ціни, приклади робіт і запис.</p>
           <a class="btn btn-line" href="cases/detailing/index.html">Переглянути концепт</a>
         </div>
       </article>
       <article class="case" id="case-kavyarnya">
-        <div class="shot"><div class="frame"><img src="assets/preview-kavyarnya.jpg" alt="Перший екран концепту «Крихта міста»" width="600" height="1299" loading="lazy"></div></div>
+        <a class="shot" href="cases/kavyarnya/index.html" tabindex="-1" aria-hidden="true"><div class="frame"><img src="assets/preview-kavyarnya.jpg" alt="Перший екран концепту «Крихта міста»" width="600" height="1299" loading="lazy"></div></a>
         <div class="body">
-          <div class="tags"><span>Лендинг</span><span class="demo">Концепт</span></div>
+          <div class="tags"><span>Лендинг</span> <span class="demo">Концепт</span></div>
           <h3>«Крихта міста» — кав’ярня-пекарня</h3>
           <p>Лендинг із меню, атмосферою закладу, адресою та контактами.</p>
           <a class="btn btn-line" href="cases/kavyarnya/index.html">Переглянути концепт</a>
         </div>
       </article>
       <article class="case" id="case-kviz">
-        <div class="shot"><div class="frame"><img src="assets/preview-kviz.jpg" alt="Перший екран концепту «Англійська з Марією»" width="600" height="1299" loading="lazy"></div></div>
+        <a class="shot" href="cases/kviz/index.html" tabindex="-1" aria-hidden="true"><div class="frame"><img src="assets/preview-kviz.jpg" alt="Перший екран концепту «Англійська з Марією»" width="600" height="1299" loading="lazy"></div></a>
         <div class="body">
-          <div class="tags"><span>Квіз</span><span class="demo">Концепт</span></div>
+          <div class="tags"><span>Квіз</span> <span class="demo">Концепт</span></div>
           <h3>«Англійська з Марією»</h3>
           <p>Квіз, який пропонує попередній формат занять за відповідями відвідувача.</p>
           <a class="btn btn-line" href="cases/kviz/index.html">Переглянути концепт</a>
         </div>
       </article>
       <article class="case" id="case-lak-i-lad">
-        <div class="shot"><div class="frame"><img src="assets/preview-lak-i-lad.jpg" alt="Перший екран концепту «Лак і лад»" width="600" height="1299" loading="lazy"></div></div>
+        <a class="shot" href="cases/lak-i-lad/index.html" tabindex="-1" aria-hidden="true"><div class="frame"><img src="assets/preview-lak-i-lad.jpg" alt="Перший екран концепту «Лак і лад»" width="600" height="1299" loading="lazy"></div></a>
         <div class="body">
-          <div class="tags"><span>Taplink</span><span class="demo">Концепт</span></div>
+          <div class="tags"><span>Taplink</span> <span class="demo">Концепт</span></div>
           <h3>«Лак і лад» — манікюр у Дніпрі</h3>
           <p>Taplink-сторінка з послугами, цінами, роботами та способами запису.</p>
           <a class="btn btn-line" href="cases/lak-i-lad/index.html">Переглянути концепт</a>
@@ -249,7 +250,7 @@
     <h2>Скільки коштує сторінка?</h2>
     <div class="price">
       <p>Вартість залежить від формату, обсягу сторінки, матеріалів та потрібних функцій. Обговоримо задачу в особистому листуванні й погодимо вартість до початку роботи.</p>
-      <a class="btn btn-acc js-tg" href="#contact">Запитати про вартість у Telegram</a>
+      <a class="btn btn-acc js-tg" href="https://t.me/Yurii2026" target="_blank" rel="noopener">Запитати про вартість у Telegram</a>
     </div>
   </section>
 
@@ -257,9 +258,9 @@
   <section id="faq">
     <h2>Часті запитання</h2>
     <div class="faq">
-      <details><summary><span>Чи є у вас фіксований прайс?</span><i aria-hidden="true"></i></summary><p>Вартість узгоджуємо індивідуально після обговорення задачі та обсягу робіт.</p></details>
-      <details><summary><span>Що підготувати перед початком?</span><i aria-hidden="true"></i></summary><p>Короткий опис послуг, контакти, адресу, ціни та наявні фото. Якщо чогось бракує, визначимо це під час обговорення.</p></details>
-      <details><summary><span>Чи гарантує сайт певну кількість заявок?</span><i aria-hidden="true"></i></summary><p>Ні. Я погоджую з вами формат і склад сторінки, але не обіцяю конкретну кількість заявок або продажів.</p></details>
+      <div class="qa"><h3>Чи є у вас фіксований прайс?</h3><p>Ні. Вартість залежить від формату, обсягу сторінки, матеріалів і потрібних функцій. Після короткого обговорення задачі погодимо ціну до початку роботи.</p></div>
+      <div class="qa"><h3>Що підготувати перед початком?</h3><p>Коротко опишіть бізнес і послугу. Якщо є&nbsp;— надішліть ціни, адресу, контакти та фото. Якщо частини матеріалів ще немає, визначимо, що потрібно підготувати.</p></div>
+      <div class="qa"><h3>Чи гарантує сайт певну кількість заявок?</h3><p>Ні. Я відповідаю за погоджений обсяг робіт і коректну роботу сторінки. Кількість звернень залежить також від пропозиції, попиту, трафіку та обробки заявок.</p></div>
     </div>
   </section>
 
@@ -267,13 +268,13 @@
   <div class="final" id="contact">
     <h2>Розкажіть, що потрібно вашому бізнесу</h2>
     <p>Напишіть кілька слів про послугу й бажаний результат. Допоможу визначити, чи підійде вам лендинг, Taplink або квіз.</p>
-    <a class="btn btn-acc js-tg" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2.5L11 20l3.5-4.5L19 19z"/><path d="M9 13.5L21 4"/></svg>Написати в Telegram</a>
+    <a class="btn btn-acc js-tg" href="https://t.me/Yurii2026" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2.5L11 20l3.5-4.5L19 19z"/><path d="M9 13.5L21 4"/></svg>Написати в Telegram</a>
   </div>
 
   <footer>Концепти на цій сторінці — демонстраційні приклади для вигаданих бізнесів.</footer>
 </div>
 
-<div class="sticky hide" id="sticky"><a class="btn btn-acc js-tg" href="#contact">Обговорити проєкт у Telegram</a></div>
+<div class="sticky hide" id="sticky"><a class="btn btn-acc js-tg" href="https://t.me/Yurii2026" target="_blank" rel="noopener">Обговорити проєкт у Telegram</a></div>
 <div class="toast" id="toast" role="status">Telegram ще не підключено: вкажіть нік у файлі index.html.</div>
 
 <script>
