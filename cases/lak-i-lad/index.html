@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Манікюр у Дніпрі — послуги та запис | Лак і лад</title>
+<meta name="description" content="Манікюр без покриття, однотонне покриття та дизайн нігтів у Дніпрі. Перегляньте роботи й ціни та оберіть зручний спосіб запису.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  :root{--bg:#faf6f1;--card:#fff;--ink:#2e2e33;--mut:#6f6a66;--acc:#9e2a4b;--acc-d:#82203c;--acc-l:#f6e7ec;--line:#ebe3da;--demo:#8a5a00;--demobg:#fff1cc}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%;height:auto}
+  .wrap{max-width:440px;margin:0 auto;padding:0 18px}
+  section{padding:30px 0 6px;scroll-margin-top:10px}
+  h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:28px;line-height:1.1}
+  .lead{margin-top:6px;font-size:13.5px;line-height:1.5;color:var(--mut)}
+  .v{color:var(--demo);font-weight:700;font-size:.85em;margin-left:1px;cursor:help}
+  .demo-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--demo);background:var(--demobg);border-radius:5px;padding:2px 6px;vertical-align:middle}
+  .gen{font-size:11.5px;font-weight:600;color:var(--demo)}
+  :focus-visible{outline:3px solid #e0b04a;outline-offset:2px}
+
+  .concept{background:var(--demobg);color:var(--demo);font-size:12px;line-height:1.45;text-align:center;padding:9px 14px;border-bottom:1px solid #f0dfae}
+
+  /* профіль */
+  .profile{text-align:center;padding:24px 0 4px}
+  .ava{width:112px;height:112px;margin:0 auto;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 6px 20px -8px rgba(46,46,51,.35)}
+  .ava img{width:100%;height:100%;object-fit:cover}
+  .ava-cap{margin-top:6px;font-size:10.5px;color:var(--mut)}
+  .brand{margin-top:12px;font-size:13.5px;font-weight:600;color:var(--acc);line-height:1.5}
+  .brand b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:22px;color:var(--ink);vertical-align:-1px}
+  h1{margin-top:8px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:33px;line-height:1.08;text-wrap:balance}
+  .sub{margin-top:6px;font-size:13.5px;font-weight:600;color:var(--acc)}
+  .desc{margin:10px auto 0;max-width:32ch;font-size:15px;line-height:1.5;color:var(--mut);text-wrap:balance}
+
+  .btn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:16px;padding:17px 18px;border-radius:16px;text-decoration:none;text-align:center}
+  .btn-acc{background:var(--acc);color:#fff;box-shadow:0 10px 22px -12px rgba(158,42,75,.9)}
+  .btn-acc:hover{background:var(--acc-d)}
+  .cta{margin-top:20px}
+  .soft{display:inline-block;margin-top:2px;padding:13px 10px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c9bfb4}
+  .quick{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .quick a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;text-align:center;line-height:1.25}
+
+  /* послуги */
+  .price{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 16px}
+  .p-row{display:flex;align-items:baseline;gap:12px;padding:14px 0}
+  .p-row+.p-row{border-top:1px solid var(--line)}
+  .p-row span{flex:1;font-size:15px;font-weight:500;line-height:1.35}
+  .p-row b{white-space:nowrap;font-size:15px;font-weight:700;color:var(--acc)}
+  .p-note{margin-top:10px;font-size:12px;line-height:1.45;color:var(--demo);background:var(--demobg);border-radius:10px;padding:8px 10px}
+
+  /* роботи */
+  .car{margin-top:14px;position:relative}
+  .track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px}
+  .track::-webkit-scrollbar{display:none}
+  .slide{flex:none;width:100%;scroll-snap-align:start;position:relative;border-radius:18px;overflow:hidden;background:#f1ebe4;aspect-ratio:1/1}
+  .slide img{width:100%;height:100%;object-fit:cover}
+  .slide figcaption{position:absolute;left:10px;bottom:10px;font-size:13px;font-weight:600;color:#fff;background:rgba(46,46,51,.62);padding:5px 10px;border-radius:8px}
+  .ctrl{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .dots{display:flex;align-items:center;gap:7px}
+  .dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#d8cdc2;cursor:pointer;transition:width .2s,background .2s}
+  .dots button.on{width:20px;border-radius:5px;background:var(--acc)}
+  .count{font-size:12.5px;font-weight:600;color:var(--mut);min-width:34px;text-align:center}
+  .arrows{display:flex;gap:8px}
+  .arrows button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .arrows button:disabled{opacity:.3;cursor:default}
+  .arrows button:not(:disabled):hover{background:var(--ink);color:#fff}
+  .gen-row{margin-top:10px}
+
+  /* запис */
+  .info{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:14.5px;line-height:1.55}
+
+  /* де знайти */
+  .where{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .map{position:relative;aspect-ratio:4/3;background:#f3ede5}
+  .map img{width:100%;height:100%;object-fit:cover}
+  .map .ill{position:absolute;left:8px;bottom:8px;font-size:10.5px;background:rgba(255,255,255,.9);color:var(--mut);padding:3px 7px;border-radius:5px}
+  .rows{padding:4px 16px}
+  .row{display:flex;align-items:baseline;gap:12px;padding:12px 0;font-size:14.5px;line-height:1.45}
+  .row+.row{border-top:1px solid var(--line)}
+  .row>span:last-child{flex:1;min-width:0;overflow-wrap:anywhere}
+  @media (max-width:419px){.row{flex-direction:column;gap:3px;padding:11px 0}.row .k{width:auto}}
+  .row .k{flex:none;width:118px;color:var(--mut);font-size:12.5px}
+
+  /* зв'язок */
+  .links{margin-top:14px;display:grid;gap:10px}
+  .lk{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:12px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);font:inherit;font-size:15.5px;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}
+  .lk:hover{border-color:#cdbfb1}
+  .lk svg{flex:none;width:24px;height:24px;stroke:var(--acc)}
+  .lk span.t{flex:1}
+  .lk .demo-tag{flex:none}
+  .c-note{margin-top:10px;font-size:12.5px;line-height:1.5;color:var(--mut);text-align:center}
+
+  footer{margin-top:34px;background:var(--ink);color:#d9d4cf;padding:22px 0 28px;font-size:12px;line-height:1.6;text-align:center}
+  footer b{display:block;color:#fff;font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:4px}
+
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px 18px calc(8px + env(safe-area-inset-bottom));background:rgba(250,246,241,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);transition:transform .25s}
+  .sticky.hide{transform:translateY(110%)}
+  .sticky .btn{max-width:404px;margin:0 auto;padding:13px 12px;font-size:15px;border-radius:12px}
+
+  .modal{position:fixed;inset:0;background:rgba(46,46,51,.5);display:none;align-items:flex-end;justify-content:center;z-index:50}
+  .modal.show{display:flex}
+  .sheet{background:#fff;width:100%;max-width:440px;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+  .sheet h3{font-size:16px;font-weight:700}
+  .sheet p{margin-top:8px;font-size:14px;line-height:1.5;color:var(--mut)}
+  .sheet .btn{margin-top:16px}
+</style>
+</head>
+<body>
+<a href="../../index.html#concepts" style="display:block;background:#141414;color:#fff;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;text-align:center;padding:11px 14px">← Усі концепти та послуги</a>
+
+
+<div class="concept"><b>Концепт-проєкт, не сторінка реального майстра.</b> Назва, ціни, зображення, адреса, графік і контакти — демонстраційні.</div>
+
+<div class="wrap">
+  <!-- 1. Профіль -->
+  <header class="profile" id="top">
+    <div class="ava"><img src="img/avatar.jpg" alt="Ілюстрація: флакон вишневого лаку й пилка" width="600" height="600"></div>
+    <div class="ava-cap">Ілюстрація для концепту</div>
+    <div class="brand"><b>Лак і лад</b> • Майстриня манікюру у&nbsp;Дніпрі <span class="demo-tag">демо</span></div>
+    <h1>Манікюр у Дніпрі — запис до&nbsp;майстрині</h1>
+    <p class="desc">Манікюр без покриття, однотонне покриття й дизайн — у&nbsp;спокійному темпі.</p>
+
+    <!-- 2. Головна кнопка -->
+    <a class="btn btn-acc cta" href="#contact" id="mainCta">Записатися на манікюр</a>
+    <a class="soft" href="#works">Переглянути роботи</a>
+
+    <nav class="quick" aria-label="Розділи сторінки">
+      <a href="#prices">Послуги та ціни</a>
+      <a href="#works">Приклади манікюру</a>
+      <a href="#where">Адреса та графік</a>
+    </nav>
+  </header>
+
+  <!-- 3. Послуги -->
+  <section id="prices">
+    <h2>Послуги з манікюру та ціни</h2>
+    <div class="price">
+      <div class="p-row"><span>Манікюр без покриття</span><b>350 грн<span class="v">*</span></b></div>
+      <div class="p-row"><span>Манікюр з однотонним покриттям</span><b>650 грн<span class="v">*</span></b></div>
+      <div class="p-row"><span>Укріплення нігтів</span><b>від 150 грн<span class="v">*</span></b></div>
+      <div class="p-row"><span>Зняття покриття</span><b>100 грн<span class="v">*</span></b></div>
+      <div class="p-row"><span>Дизайн нігтів</span><b>від 30 грн<span class="v">*</span></b></div>
+    </div>
+    <p class="p-note"><span class="v">*</span> Ціни демонстраційні — це не прайс реального майстра і не ринкові ціни.</p>
+  </section>
+
+  <!-- 4. Роботи -->
+  <section id="works">
+    <h2>Приклади манікюру</h2>
+    <div class="car">
+      <div class="track" id="track" tabindex="0" aria-label="Галерея робіт, гортайте стрілками">
+        <figure class="slide"><img src="img/work_1.jpg" alt="Ілюстрація: молочне нюдове покриття" width="900" height="900"><figcaption>Молочний нюд</figcaption></figure>
+        <figure class="slide"><img src="img/work_2.jpg" alt="Ілюстрація: вишневе однотонне покриття" width="900" height="900" loading="lazy"><figcaption>Вишневе покриття</figcaption></figure>
+        <figure class="slide"><img src="img/work_3.jpg" alt="Ілюстрація: класичний френч" width="900" height="900" loading="lazy"><figcaption>Класичний френч</figcaption></figure>
+        <figure class="slide"><img src="img/work_4.jpg" alt="Ілюстрація: молочне покриття з тонкою золотою лінією" width="900" height="900" loading="lazy"><figcaption>Мінімалістичний дизайн</figcaption></figure>
+        <figure class="slide"><img src="img/work_5.jpg" alt="Ілюстрація: графітове покриття" width="900" height="900" loading="lazy"><figcaption>Графітове покриття</figcaption></figure>
+        <figure class="slide"><img src="img/work_6.jpg" alt="Ілюстрація: манікюр без покриття" width="900" height="900" loading="lazy"><figcaption>Без покриття</figcaption></figure>
+      </div>
+      <div class="ctrl">
+        <div class="dots" id="dots"></div>
+        <span class="count" id="count" aria-live="polite">1 / 6</span>
+        <div class="arrows">
+          <button type="button" id="prev" aria-label="Попередня робота">←</button>
+          <button type="button" id="next" aria-label="Наступна робота">→</button>
+        </div>
+      </div>
+    </div>
+    <p class="gen gen-row">Ілюстрації, створені для концепту, а не фото реальних клієнток.</p>
+  </section>
+
+  <!-- 5. Запис -->
+  <section id="booking">
+    <h2>Як відбувається запис</h2>
+    <div class="info">Запис — за попередньою домовленістю. Дату й час узгодимо в повідомленнях. <span class="demo-tag">демо-умова</span></div>
+  </section>
+
+  <!-- 6. Де знайти -->
+  <section id="where">
+    <h2>Адреса та графік</h2>
+    <div class="where">
+      <div class="map"><img src="img/map.jpg" alt="Ілюстрація: умовна схема кварталу зі сквером і зупинкою" width="1600" height="893" loading="lazy"><span class="ill">Схема-ілюстрація для концепту</span></div>
+      <div class="rows">
+        <div class="row"><span class="k">Район <span class="demo-tag">демо</span></span><span>Центр міста</span></div>
+        <div class="row"><span class="k">Адреса <span class="demo-tag">демо</span></span><span>вул.&nbsp;Демонстраційна,&nbsp;12</span></div>
+        <div class="row"><span class="k">Орієнтир <span class="demo-tag">демо</span></span><span>Біля скверу, поруч зупинка</span></div>
+        <div class="row"><span class="k">Графік <span class="demo-tag">демо</span></span><span>Пн–Сб 10:00 – 19:00</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Зв'язок -->
+  <section id="contact">
+    <h2>Оберіть спосіб запису</h2>
+    <div class="links">
+      <button class="lk js-demo" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg><span class="t">Instagram</span><span class="demo-tag">демо</span></button>
+      <button class="lk js-demo" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2.5L11 20l3.5-4.5L19 19z"/><path d="M9 13.5L21 4"/></svg><span class="t">Telegram</span><span class="demo-tag">демо</span></button>
+      <button class="lk js-demo" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="t">Зателефонувати</span><span class="demo-tag">демо</span></button>
+    </div>
+    <p class="c-note">Контакти демонстраційні: кнопки відкривають пояснення, а не чат чи дзвінок.</p>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <b>Лак і лад — концепт link-in-bio</b>
+    Навчальний проєкт для портфоліо, не сторінка реального майстра. Назва, ціни, умови запису, адреса, район, графік і контакти — вигадані. Зображення створені для концепту.
+  </div>
+</footer>
+
+<div class="sticky hide" id="sticky"><a class="btn btn-acc" href="#contact">Записатися</a></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="sheet">
+    <h3 id="mt">Демо-кнопка</h3>
+    <p>Контакт демонстраційний — перед публікацією підставте справжній.</p>
+    <button class="btn btn-acc" type="button" id="close">Зрозуміло</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  // демо-кнопки зв'язку
+  const modal=$('modal');let lastBtn=null;
+  document.querySelectorAll('.js-demo').forEach(b=>b.addEventListener('click',()=>{lastBtn=b;modal.classList.add('show');$('close').focus()}));
+  const closeM=()=>{modal.classList.remove('show');if(lastBtn)lastBtn.focus()};
+  $('close').addEventListener('click',closeM);
+  modal.addEventListener('click',e=>{if(e.target===modal)closeM()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('show'))closeM()});
+  // галерея
+  const track=$('track'),slides=[...track.querySelectorAll('.slide')],dots=$('dots'),prev=$('prev'),next=$('next'),count=$('count');let cur=0;
+  slides.forEach((s,i)=>{const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Робота '+(i+1)+': '+s.querySelector('figcaption').textContent);d.addEventListener('click',()=>go(i));dots.appendChild(d)});
+  const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));track.scrollTo({left:slides[i].offsetLeft-slides[0].offsetLeft,behavior:'smooth'})};
+  const mark=()=>{const x=track.scrollLeft;let best=0,bd=1e9;slides.forEach((s,i)=>{const d=Math.abs(s.offsetLeft-slides[0].offsetLeft-x);if(d<bd){bd=d;best=i}});
+    cur=best;[...dots.children].forEach((d,i)=>{d.classList.toggle('on',i===cur);d.setAttribute('aria-current',i===cur)});
+    count.textContent=(cur+1)+' / '+slides.length;prev.disabled=cur===0;next.disabled=cur===slides.length-1};
+  prev.addEventListener('click',()=>go(cur-1));next.addEventListener('click',()=>go(cur+1));
+  track.addEventListener('scroll',()=>{clearTimeout(track._t);track._t=setTimeout(mark,60)},{passive:true});
+  track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+  mark();
+  // липка кнопка: прихована, поки видно головну кнопку, при прокрутці вниз і біля зв'язку/підвалу
+  const sticky=$('sticky');let ctaVis=true,endVis=false,lastY=scrollY,down=false;const ends=new Set();
+  const upd=()=>sticky.classList.toggle('hide',ctaVis||endVis||down);
+  new IntersectionObserver(([e])=>{ctaVis=e.isIntersecting;upd()}).observe($('mainCta'));
+  const eo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?ends.add(e.target):ends.delete(e.target));endVis=ends.size>0;upd()});
+  eo.observe($('contact'));eo.observe(document.querySelector('footer'));
+  addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-lastY)>8){down=y>lastY;lastY=y;upd()}},{passive:true});
+  document.querySelectorAll('.v').forEach(e=>e.title='Демо-дані концепту');
+})();
+</script>
+</body>
+</html>

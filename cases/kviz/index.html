@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Репетитор англійської у Дніпрі та онлайн — Марія</title>
+<meta name="description" content="Підберіть формат занять з англійської за своєю метою, рівнем і графіком. Короткий квіз допоможе сформулювати запит до викладачки.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  :root{--bg:#eef2fa;--card:#fff;--ink:#14213d;--mut:#5b6785;--blue:#2457d6;--blue-d:#1b45ad;--blue-l:#e6edfc;--green:#1fa67a;--green-l:#e3f5ee;--yellow:#ffc857;--line:#dbe2f0;--demo:#8a5a00;--demobg:#fff1cc;--warn:#9a3d00;--warnbg:#ffe9d6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:16px;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%;height:auto}
+  .wrap{max-width:460px;margin:0 auto;padding:0 18px}
+  [hidden]{display:none!important}
+  .v{color:var(--demo);font-weight:800;font-size:.85em;margin-left:1px;cursor:help}
+  .demo-tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--demo);background:var(--demobg);border-radius:5px;padding:2px 6px;vertical-align:middle}
+  .ill-cap{font-size:11px;font-weight:700;color:var(--demo)}
+  .hint{margin-top:12px;font-size:13px;line-height:1.45;color:var(--mut);background:#fff;border:1px dashed var(--line);border-radius:10px;padding:9px 11px}
+  .hint.demo{color:var(--demo);background:var(--demobg);border-color:#f0dfae}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+  .concept{background:var(--demobg);color:var(--demo);font-size:12px;line-height:1.45;text-align:center;padding:9px 14px;border-bottom:1px solid #f0dfae}
+
+  header.top{display:flex;align-items:center;gap:10px;padding:14px 0 6px}
+  .ava{flex:none;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #fff}
+  .top b{font-size:15.5px;font-weight:800}
+  .top small{display:block;font-size:12px;color:var(--mut);font-weight:600}
+
+  /* екрани */
+  .screen{padding:10px 0 34px}
+  .heroimg{margin-top:6px;border-radius:18px;overflow:hidden;background:#e9eef8}
+  .heroimg img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .cap-row{margin-top:6px;text-align:right}
+  .kicker{margin-top:16px;font-size:13px;font-weight:800;color:var(--blue)}
+  h1{margin-top:6px;font-size:27px;line-height:1.18;font-weight:900;letter-spacing:-.01em;text-wrap:balance}
+  .lead{margin-top:10px;font-size:16px;line-height:1.5;color:var(--mut)}
+  .btn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:16.5px;padding:16px 18px;border-radius:14px;text-decoration:none}
+  .btn-main{background:var(--blue);color:#fff;box-shadow:0 8px 20px -10px rgba(36,87,214,.8)}
+  .btn-main:hover{background:var(--blue-d)}
+  .btn-main:disabled{background:#b7c4e6;box-shadow:none;cursor:not-allowed}
+  .btn-ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  .btn-soft{border:0;cursor:pointer;font:inherit;background:transparent;color:var(--mut);font-weight:700;font-size:14.5px;padding:10px;text-decoration:underline;text-underline-offset:3px}
+  .start-btn{margin-top:20px}
+  .under{margin-top:9px;text-align:center;font-size:13.5px;font-weight:700;color:var(--mut)}
+  .under-note{margin-top:4px;text-align:center;font-size:12px;color:var(--mut)}
+  /* стартовий екран по центру (варіант для порівняння) */
+  #s-start{text-align:center}
+  #s-start .cap-row{text-align:center}
+  #s-start .lead{max-width:38ch;margin-left:auto;margin-right:auto;text-wrap:balance}
+
+  /* прогрес */
+  .prog{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+  .prog span{font-size:13.5px;font-weight:800;color:var(--blue)}
+  .bars{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:190px}
+  .bars i{height:6px;border-radius:3px;background:#d3dcef}
+  .bars i.on{background:var(--blue)}
+  .q{margin-top:18px;font-size:23px;line-height:1.25;font-weight:900;outline:none;text-wrap:balance}
+
+  /* варіанти */
+  fieldset{border:0;margin-top:16px;display:grid;gap:10px}
+  legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .opt{position:relative;display:block;cursor:pointer}
+  .opt input{position:absolute;opacity:0;width:1px;height:1px}
+  .opt span{display:flex;align-items:center;gap:12px;min-height:58px;padding:14px 16px;background:#fff;border:2px solid var(--line);border-radius:14px;font-weight:700;font-size:16.5px;line-height:1.3;transition:border-color .15s,background .15s}
+  .opt span::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #b5c1dc;background:#fff;transition:all .15s}
+  .opt:hover span{border-color:#9fb4e8}
+  .opt input:checked+span{border-color:var(--blue);background:var(--blue-l);color:var(--blue-d)}
+  .opt input:checked+span::before{border-color:var(--blue);background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+  .opt input:focus-visible+span{outline:3px solid var(--yellow);outline-offset:2px}
+  .nav{margin-top:20px;display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+  .nav .btn{padding:15px 10px}
+
+  /* результат */
+  .res-h{margin-top:4px;font-size:25px;line-height:1.2;font-weight:900;outline:none;text-wrap:balance}
+  .rcard{margin-top:16px;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+  .rcard .pic{background:#e9eef8}
+  .rcard .pic img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .rcard .body{padding:14px 16px 16px}
+  .rcard .tag{display:inline-block;font-size:12px;font-weight:800;color:var(--green);background:var(--green-l);border-radius:99px;padding:4px 10px}
+  .rcard h3{margin-top:8px;font-size:20px;line-height:1.25;font-weight:900}
+  .rcard p{margin-top:6px;font-size:15px;line-height:1.5;color:var(--mut)}
+  .notes{margin-top:12px;display:grid;gap:8px}
+  .note{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.45}
+  .note .ic{flex:none;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;background:var(--blue-l)}
+  .note b{display:block;font-weight:800;margin-bottom:2px}
+  .note.warn{background:var(--warnbg);border-color:#ffcfa6;color:var(--warn)}
+  .note.warn .ic{background:#fff}
+  .note .mini{flex:none;width:44px;height:44px!important;border-radius:10px;object-fit:cover}
+  .answers{margin-top:14px;font-size:13px;color:var(--mut);line-height:1.5}
+  .chips{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+  .chips span{font-size:12.5px;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 10px}
+  .res-acts{margin-top:18px;display:grid;gap:8px}
+  .res-links{display:flex;justify-content:center;gap:18px}
+
+  /* форма */
+  .formbox{margin-top:18px;background:#fff;border-radius:18px;border:1px solid var(--line);padding:16px}
+  .formbox h3{font-size:19px;font-weight:900;outline:none}
+  form.contact{margin-top:12px;display:grid;gap:12px}
+  label.f{display:grid;gap:6px;font-size:14px;font-weight:800}
+  label.f input{font:inherit;font-size:16px;font-weight:600;padding:13px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%}
+  label.f input:focus{outline:none;border-color:var(--blue)}
+  label.f input[aria-invalid=true]{border-color:#d64545}
+  .err{font-size:12.5px;color:#c23030;font-weight:700}
+  .fnote{font-size:13px;line-height:1.45;color:var(--mut)}
+  .ok{background:var(--demobg);color:var(--demo);border-radius:12px;padding:12px;font-size:14px;font-weight:700;line-height:1.45}
+  .rows{margin-top:16px;border-top:1px solid var(--line)}
+  .row{display:flex;align-items:baseline;gap:12px;padding:11px 0;font-size:14.5px;line-height:1.45}
+  .row+.row{border-top:1px solid var(--line)}
+  .row .k{flex:none;width:142px;color:var(--mut);font-size:13px}
+
+  footer{background:#14213d;color:#c9d3ea;padding:24px 0 30px;font-size:12.5px;line-height:1.6}
+  footer b{color:#fff;font-size:15px}
+  footer ul{margin:8px 0 0 18px}
+</style>
+</head>
+<body>
+<a href="../../index.html#concepts" style="display:block;background:#141414;color:#fff;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;text-align:center;padding:11px 14px">← Усі концепти та послуги</a>
+
+
+<div class="concept"><b>Концепт-проєкт, не сайт реальної викладачки.</b> Ім'я, контакти, місто, формат і умови занять — демонстраційні. Позначка <span class="v">*</span> — потребує підтвердження.</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="ava" aria-hidden="true">М</div>
+    <div><b>Англійська з Марією <span class="demo-tag">демо</span></b><small>Вигадана викладачка для концепту</small></div>
+  </header>
+
+  <main id="app">
+    <!-- Старт -->
+    <section class="screen" id="s-start" aria-labelledby="h-start">
+      <div class="heroimg"><img src="img/hero.jpg" alt="Ілюстрація: ноутбук з відеодзвінком, хмарки діалогу, блокнот і чашка" width="1600" height="900"></div>
+      <div class="cap-row"><span class="ill-cap">Ілюстрація, створена для концепту</span></div>
+      <div class="kicker">Англійська онлайн • Викладачка з Дніпра<span class="v">*</span></div>
+      <h1 id="h-start" tabindex="-1">Підберіть формат занять з англійської, який підійде саме вам</h1>
+      <p class="lead">Дайте відповіді на 5 коротких запитань&nbsp;— і&nbsp;отримайте попередню рекомендацію щодо формату навчання.</p>
+      <button class="btn btn-main start-btn" type="button" id="startBtn">Підібрати формат занять</button>
+      <p class="under">5 коротких запитань · приблизно 1 хвилина<span class="v">*</span></p>
+      <p class="under-note">Цей квіз не визначає рівень англійської й не замінює розмову з викладачкою.</p>
+    </section>
+
+    <!-- Крок 1 -->
+    <form class="screen step" id="s-1" data-key="who" hidden novalidate>
+      <div class="prog"><span>Крок 1 із 5</span><div class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+      <h2 class="q" tabindex="-1">Для кого ви шукаєте заняття?</h2>
+      <fieldset><legend>Для кого ви шукаєте заняття?</legend>
+        <label class="opt"><input type="radio" name="who" value="self"><span>Для себе</span></label>
+        <label class="opt"><input type="radio" name="who" value="teen"><span>Для підлітка</span></label>
+      </fieldset>
+      <p class="hint">Ми не запитуємо ім’я чи вік підлітка — ці дані не потрібні для рекомендації.</p>
+      <div class="nav"><button class="btn btn-ghost js-back" type="button">Назад</button><button class="btn btn-main js-next" type="submit" disabled>Далі</button></div>
+    </form>
+
+    <!-- Крок 2 -->
+    <form class="screen step" id="s-2" data-key="goal" hidden novalidate>
+      <div class="prog"><span>Крок 2 із 5</span><div class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+      <h2 class="q" tabindex="-1">Для чого вам англійська?</h2>
+      <fieldset><legend>Для чого вам англійська?</legend>
+        <label class="opt"><input type="radio" name="goal" value="speak"><span>Щоб вільніше спілкуватися</span></label>
+        <label class="opt"><input type="radio" name="goal" value="work"><span>Для роботи</span></label>
+        <label class="opt"><input type="radio" name="goal" value="travel"><span>Для подорожей</span></label>
+        <label class="opt"><input type="radio" name="goal" value="study"><span>Для навчання або іспиту</span></label>
+        <label class="opt"><input type="radio" name="goal" value="undecided"><span>Ще визначаюся</span></label>
+      </fieldset>
+      <div class="nav"><button class="btn btn-ghost js-back" type="button">Назад</button><button class="btn btn-main js-next" type="submit" disabled>Далі</button></div>
+    </form>
+
+    <!-- Крок 3 -->
+    <form class="screen step" id="s-3" data-key="level" hidden novalidate>
+      <div class="prog"><span>Крок 3 із 5</span><div class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+      <h2 class="q" tabindex="-1">Як ви оцінюєте свій рівень англійської?</h2>
+      <fieldset><legend>Як ви оцінюєте свій рівень англійської?</legend>
+        <label class="opt"><input type="radio" name="level" value="zero"><span>Починаю з нуля</span></label>
+        <label class="opt"><input type="radio" name="level" value="basics"><span>Знаю основи</span></label>
+        <label class="opt"><input type="radio" name="level" value="conv"><span>Можу підтримати просту розмову</span></label>
+        <label class="opt"><input type="radio" name="level" value="unknown"><span>Поки не знаю свого рівня</span></label>
+      </fieldset>
+      <p class="hint">Це ваша самооцінка, а не тест на визначення рівня.</p>
+      <div class="nav"><button class="btn btn-ghost js-back" type="button">Назад</button><button class="btn btn-main js-next" type="submit" disabled>Далі</button></div>
+    </form>
+
+    <!-- Крок 4 -->
+    <form class="screen step" id="s-4" data-key="format" hidden novalidate>
+      <div class="prog"><span>Крок 4 із 5</span><div class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+      <h2 class="q" tabindex="-1">Який формат занять вам зручніший?</h2>
+      <fieldset><legend>Який формат занять вам зручніший?</legend>
+        <label class="opt"><input type="radio" name="format" value="online"><span>Онлайн</span></label>
+        <label class="opt"><input type="radio" name="format" value="offline"><span>Очно у Дніпрі</span></label>
+        <label class="opt"><input type="radio" name="format" value="unsure"><span>Ще обираю</span></label>
+      </fieldset>
+      <p class="hint demo">Очні заняття у Дніпрі — демо-умова концепту. Її має підтвердити викладачка.</p>
+      <div class="nav"><button class="btn btn-ghost js-back" type="button">Назад</button><button class="btn btn-main js-next" type="submit" disabled>Далі</button></div>
+    </form>
+
+    <!-- Крок 5 -->
+    <form class="screen step" id="s-5" data-key="time" hidden novalidate>
+      <div class="prog"><span>Крок 5 із 5</span><div class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+      <h2 class="q" tabindex="-1">Коли вам зручно займатися?</h2>
+      <fieldset><legend>Коли вам зручно займатися?</legend>
+        <label class="opt"><input type="radio" name="time" value="morning"><span>Уранці</span></label>
+        <label class="opt"><input type="radio" name="time" value="day"><span>Удень</span></label>
+        <label class="opt"><input type="radio" name="time" value="evening"><span>Увечері</span></label>
+        <label class="opt"><input type="radio" name="time" value="flex"><span>Маю гнучкий графік</span></label>
+      </fieldset>
+      <p class="hint">Це лише ваше побажання: вільний час у розкладі не гарантовано.</p>
+      <div class="nav"><button class="btn btn-ghost js-back" type="button">Назад</button><button class="btn btn-main js-next" type="submit" disabled>Показати рекомендацію</button></div>
+    </form>
+
+    <!-- Результат -->
+    <section class="screen" id="s-res" hidden aria-labelledby="h-res">
+      <h2 class="res-h" id="h-res" tabindex="-1">Ось який формат занять може вам підійти</h2>
+      <p class="lead">Це попередня рекомендація за вашими відповідями. Остаточний план можна обговорити з викладачкою.</p>
+
+      <article class="rcard">
+        <div class="pic"><img id="r-img" src="img/res_speaking.jpg" alt="" width="800" height="800"></div>
+        <div class="body">
+          <span class="tag" id="r-tag"></span>
+          <h3 id="r-title"></h3>
+          <p id="r-text"></p>
+          <p class="ill-cap" style="margin-top:10px">Ілюстрація, створена для концепту</p>
+        </div>
+      </article>
+
+      <div class="notes" id="r-notes"></div>
+
+      <div class="answers">Ваші відповіді:<div class="chips" id="r-chips"></div></div>
+
+      <div class="res-acts">
+        <button class="btn btn-main" type="button" id="toForm">Обговорити заняття з викладачкою</button>
+        <div class="res-links">
+          <button class="btn-soft" type="button" id="edit">Змінити відповіді</button>
+          <button class="btn-soft" type="button" id="restart">Пройти ще раз</button>
+        </div>
+      </div>
+
+      <div class="formbox" id="formbox" hidden>
+        <h3 id="h-form" tabindex="-1">Залишити контакт для розмови</h3>
+        <p class="hint demo" style="margin-top:10px">Демо-форма: дані не надсилаються й не зберігаються.</p>
+        <form class="contact" id="contact" novalidate>
+          <label class="f">Ваше ім’я<input name="name" autocomplete="given-name" maxlength="60" aria-describedby="e-name"><span class="err" id="e-name" hidden>Вкажіть ім'я</span></label>
+          <label class="f">Телефон або нік у Telegram<input name="contact" autocomplete="tel" inputmode="text" maxlength="60" aria-describedby="e-contact"><span class="err" id="e-contact" hidden>Вкажіть телефон або нік</span></label>
+          <p class="fnote" id="teenNote" hidden>Якщо шукаєте заняття для підлітка, залиште контакт дорослого.</p>
+          <button class="btn btn-main" type="submit">Надіслати контакт</button>
+          <p class="fnote">Залиште контакт, якщо хочете обговорити рекомендацію з викладачкою.</p>
+          <div class="ok" id="ok" role="status" hidden>Це демонстраційна форма: дані не надсилаються й не зберігаються.</div>
+        </form>
+        <div class="rows">
+          <div class="row"><span class="k">Викладачка <span class="demo-tag">демо</span></span><span>Марія</span></div>
+          <div class="row"><span class="k">Телефон <span class="demo-tag">демо</span></span><span>+38 (000) 000-00-00</span></div>
+          <div class="row"><span class="k">Telegram <span class="demo-tag">демо</span></span><span>@нік_викладачки</span></div>
+        </div>
+        <p class="hint demo">Перед реальним запуском: додайте справжні контакти й інформацію про обробку персональних даних.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <b>«Англійська з Марією» — концепт квізу</b><br>
+    Навчальний проєкт для портфоліо, не сайт реальної викладачки. Вигадані:
+    <ul>
+      <li>ім'я викладачки, телефон і Telegram;</li>
+      <li>місто, очний формат і можливість занять з підлітками;</li>
+      <li>розклад, умови занять і час проходження квізу.</li>
+    </ul>
+    Рекомендації квізу попередні й не замінюють тест рівня чи консультацію. Ілюстрації створені для концепту. Форма нічого не надсилає й не зберігає.
+  </div>
+</footer>
+
+<script>
+(function(){
+  const order=['s-start','s-1','s-2','s-3','s-4','s-5','s-res'];
+  const A={};
+  const $=id=>document.getElementById(id);
+  function show(id){
+    order.forEach(s=>$(s).hidden=(s!==id));
+    window.scrollTo({top:0});
+    const h=$(id).querySelector('[tabindex="-1"]'); if(h) h.focus({preventScroll:true});
+  }
+  // старт
+  $('startBtn').addEventListener('click',()=>show('s-1'));
+  // кроки
+  document.querySelectorAll('form.step').forEach((f,i)=>{
+    const key=f.dataset.key,next=f.querySelector('.js-next');
+    f.addEventListener('change',()=>{const c=f.querySelector('input:checked');A[key]=c?c.value:undefined;next.disabled=!c});
+    f.addEventListener('submit',e=>{e.preventDefault();if(next.disabled)return;
+      if(i<4) show(order[i+2]); else {build(); show('s-res');}});
+    f.querySelector('.js-back').addEventListener('click',()=>show(order[i]));
+  });
+  // підписи відповідей
+  const L={who:{self:'Для себе',teen:'Для підлітка'},
+    goal:{speak:'Вільніше спілкуватися',work:'Для роботи',travel:'Для подорожей',study:'Навчання або іспит',undecided:'Ще визначаюся'},
+    level:{zero:'З нуля',basics:'Знаю основи',conv:'Проста розмова',unknown:'Рівень невідомий'},
+    format:{online:'Онлайн',offline:'Очно у Дніпрі',unsure:'Формат: ще обираю'},
+    time:{morning:'Уранці',day:'Удень',evening:'Увечері',flex:'Гнучкий графік'}};
+  const GOAL={
+    speak:{img:'res_speaking',alt:'Ілюстрація: дві хмарки діалогу',tag:'Мета: спілкування',title:'Розмовна практика',
+      text:'Заняття, де більшість часу ви говорите: обговорення тем, які вам цікаві, робота з вимовою та фразами для щоденного спілкування.'},
+    work:{img:'res_work',alt:'Ілюстрація: ноутбук і портфель на робочому столі',tag:'Мета: робота',title:'Розмовна практика й лексика для роботи',
+      text:'Почати з розмовної практики та лексики для робочих ситуацій: листування, дзвінки, зустрічі — залежно від вашої сфери.'},
+    travel:{img:'res_travel',alt:'Ілюстрація: валіза й карта з маршрутом',tag:'Мета: подорожі',title:'Побутові діалоги для подорожей',
+      text:'Почати з побутових діалогів: аеропорт, готель, кафе, транспорт, як запитати дорогу. Ситуації, які знадобляться в поїздці.'},
+    study:{img:'res_study',alt:'Ілюстрація: стос книжок з позначкою',tag:'Мета: навчання або іспит',title:'Заняття під навчальну мету',
+      text:'Структуровані заняття під конкретне завдання: граматика, читання, письмо й формат завдань. Який іспит і в які терміни — варто обговорити з викладачкою.'},
+    undecided:{img:'res_start',alt:'Ілюстрація: доріжка зі сходинок до прапорця і компас',tag:'Мета: ще визначаєтеся',title:'Розмова про цілі та стартовий план',
+      text:'Спершу варто разом з викладачкою визначити, для чого вам англійська, і вже під цю мету скласти стартовий план занять.'}};
+  function note(ic,title,text,cls){return `<div class="note${cls?' '+cls:''}">${ic}<div><b>${title}</b>${text}</div></div>`}
+  const icon=s=>`<span class="ic" aria-hidden="true">${s}</span>`;
+  function build(){
+    const g=GOAL[A.goal];
+    $('r-img').src='img/'+g.img+'.jpg';$('r-img').alt=g.alt;
+    $('r-tag').textContent=g.tag;$('r-title').textContent=g.title;$('r-text').textContent=g.text;
+    let n='';
+    if(A.level==='zero'||A.level==='unknown'){
+      n+=`<div class="note"><img class="mini" src="img/res_start.jpg" alt="" width="800" height="800"><div><b>Почати зі стартового плану</b>${A.level==='zero'?'Ви починаєте з нуля':'Ви поки не знаєте свого рівня'} — тож перший крок: обговорити з викладачкою стартовий план і зорієнтуватися з рівнем.</div></div>`;
+    } else if(A.level==='basics'){
+      n+=note(icon('📘'),'Рівень: знаєте основи','Заняття можна будувати на тому, що ви вже знаєте, поступово додаючи практику мовлення. Це ваша самооцінка — рівень уточнить викладачка.');
+    } else {
+      n+=note(icon('💬'),'Рівень: проста розмова','Можна більше часу приділяти мовленню й розширенню словникового запасу. Це ваша самооцінка — рівень уточнить викладачка.');
+    }
+    if(A.format==='offline'){
+      n+=note(icon('⚠️'),'Очно у Дніпрі — потрібно підтвердити','Очні заняття в Дніпрі — демо-умова концепту. Чи є така можливість, потрібно уточнити у викладачки.','warn');
+    } else if(A.format==='online'){
+      n+=note(icon('💻'),'Формат: онлайн','Заняття через відеозв\'язок. Конкретні умови — демо, їх уточнює викладачка.');
+    } else {
+      n+=note(icon('🧭'),'Формат: ще обираєте','Формат можна вирішити під час розмови: онлайн або очно у Дніпрі. Очний формат — демо-умова, потребує підтвердження.');
+    }
+    const t={morning:'уранці',day:'удень',evening:'увечері'}[A.time];
+    n+=note(icon('🕒'),'Час занять',(t?`Вам зручніше займатися ${t}.`:'У вас гнучкий графік.')+' Вільні години в розкладі не гарантовані — час погоджується з викладачкою.');
+    if(A.who==='teen'){
+      n+=note(icon('👤'),'Заняття для підлітка','Формат і розклад краще обговорити дорослому. Квіз не збирає жодних даних про підлітка. Можливість занять з підлітками — демо-умова.');
+    }
+    $('r-notes').innerHTML=n;
+    $('r-chips').innerHTML=['who','goal','level','format','time'].map(k=>`<span>${L[k][A[k]]}</span>`).join('');
+    $('teenNote').hidden=A.who!=='teen';
+    $('formbox').hidden=true;$('ok').hidden=true;
+  }
+  // дії результату
+  $('toForm').addEventListener('click',()=>{$('formbox').hidden=false;$('formbox').scrollIntoView({behavior:'smooth',block:'start'});$('h-form').focus({preventScroll:true})});
+  $('edit').addEventListener('click',()=>show('s-1'));
+  $('restart').addEventListener('click',()=>{
+    document.querySelectorAll('form').forEach(f=>f.reset());
+    document.querySelectorAll('.js-next').forEach(b=>b.disabled=true);
+    Object.keys(A).forEach(k=>delete A[k]);
+    $('contact').reset();$('ok').hidden=true;show('s-start');
+  });
+  // демо-форма: нічого не надсилає і не зберігає
+  $('contact').addEventListener('submit',e=>{
+    e.preventDefault();const f=e.target;let bad=null;
+    [['name','e-name'],['contact','e-contact']].forEach(([n,er])=>{const inp=f.elements[n],emp=!inp.value.trim();inp.setAttribute('aria-invalid',emp);$(er).hidden=!emp;if(emp&&!bad)bad=inp});
+    if(bad){bad.focus();$('ok').hidden=true;return}
+    f.elements.name.value='';f.elements.contact.value='';
+    $('ok').hidden=false;
+  });
+  document.querySelectorAll('.v').forEach(e=>e.title='Демо-дані: потребують підтвердження');
+})();
+</script>
+</body>
+</html>

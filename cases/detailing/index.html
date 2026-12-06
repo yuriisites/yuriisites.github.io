@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DETAIL•DNIPRO — концепт лендингу студії детейлінгу</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  :root{--bg:#fff;--soft:#f3f5f4;--ink:#14201c;--mut:#5f6b67;--grn:#0f6b4f;--grn2:#e3f2ec;--line:#e2e7e5;--tg:#229ed9;--demo:#8a5a00;--demobg:#fff4d6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:460px;margin:0 auto;padding:0 18px}
+  section{padding:34px 0;border-top:1px solid var(--line)}
+  h1,h2{font-family:'Playfair Display',Georgia,serif;line-height:1.18}
+  h1{font-size:26px;margin-top:8px}
+  h2{font-size:23px}
+  .lead{margin-top:10px;font-size:14px;line-height:1.5;color:var(--mut)}
+  .demo-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--demo);background:var(--demobg);border-radius:5px;padding:2px 6px;vertical-align:middle}
+
+  /* смуга концепту */
+  .concept{background:var(--demobg);color:var(--demo);font-size:12px;line-height:1.45;text-align:center;padding:9px 14px;border-bottom:1px solid #f0dfae}
+  .concept b{font-weight:700}
+
+  /* шапка */
+  .top{display:flex;justify-content:space-between;align-items:center;padding-top:16px;font-size:12px;color:var(--mut)}
+  .top b{color:var(--ink);font-size:14px;letter-spacing:.03em}
+  .badge{margin-top:18px;font-size:12px;color:var(--grn);font-weight:600}
+
+  /* картки довіри */
+  .proof{margin-top:18px;display:grid;gap:10px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+  .card h3{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .num{flex:none;width:22px;height:22px;border-radius:50%;background:var(--grn);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+  .card p{margin-top:6px;font-size:13px;line-height:1.45;color:var(--mut)}
+  .receipt{margin-top:10px;background:var(--soft);border-radius:10px;padding:10px 12px;font-size:12.5px}
+  .receipt div{display:flex;justify-content:space-between;padding:3px 0}
+  .receipt .tot{border-top:1px dashed #b9c3bf;margin-top:4px;padding-top:7px;font-weight:700}
+  .lock{font-size:11px;font-weight:700;color:var(--grn);background:var(--grn2);border-radius:6px;padding:2px 6px}
+  .chat{margin-top:10px;background:#e7eef3;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
+  .msg{align-self:stretch;background:#fff;border-radius:10px 10px 10px 3px;padding:8px 10px;font-size:12.5px}
+  .msg .pic{margin-top:6px;height:58px;border-radius:6px;background:linear-gradient(120deg,#2b3a48,#0f1720 60%,#3c5266);position:relative;overflow:hidden}
+  .msg .pic::after{content:"";position:absolute;top:-30%;left:-20%;width:140%;height:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:rotate(-10deg)}
+  .msg time{display:block;text-align:right;font-size:10px;color:#9aa7b0;margin-top:2px}
+  .addr{margin-top:8px;font-size:13px;line-height:1.6}
+
+  /* до / після */
+  .cases{margin-top:18px;display:grid;gap:14px}
+  .case{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .ba{position:relative;aspect-ratio:16/9;user-select:none;touch-action:pan-y;cursor:ew-resize}
+  .ba .l{position:absolute;inset:0}
+  .ba .l img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .ba .a1,.ba .a2{clip-path:inset(0 0 0 50%)}
+  .ba .tag{position:absolute;top:10px;z-index:3;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.55);color:#fff;padding:4px 8px;border-radius:5px}
+  .ba .tag.lft{left:10px}.ba .tag.rgt{right:10px}
+  .ba .ill{position:absolute;bottom:10px;left:10px;z-index:3;font-size:10.5px;color:#fff;background:rgba(0,0,0,.5);padding:3px 7px;border-radius:5px}
+  .ba .hd{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;z-index:4;transform:translateX(-1px)}
+  .ba .hd span{position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .case .txt{padding:12px 14px 14px}
+  .case h3{font-size:14.5px;font-weight:700}
+  .case p{margin-top:6px;font-size:13px;line-height:1.45;display:flex;gap:8px}
+  .case p i{font-style:normal;font-weight:700;min-width:40px}
+  .case .was i{color:var(--mut)}.case .now i{color:var(--grn)}
+
+  /* послуги */
+  .svc{margin-top:18px;display:grid;gap:8px}
+  .svc details{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .svc summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;font-size:14px}
+  .svc summary::-webkit-details-marker{display:none}
+  .svc summary .pr{white-space:nowrap;color:var(--grn);font-weight:700;font-size:13.5px}
+  .svc .in{margin-top:8px;font-size:13px;line-height:1.45;color:var(--mut)}
+  .svc .term{margin-top:6px;font-size:12px;color:var(--ink)}
+  .svc details[open] summary .ch{transform:rotate(180deg)}
+  .ch{flex:none;width:12px;text-align:center;display:inline-block;transition:transform .2s;color:var(--mut);font-size:11px}
+  .svc .nm{flex:1;min-width:0}
+
+  /* кнопки */
+  .btn{display:block;width:100%;text-align:center;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:15px;padding:16px;border-radius:12px;text-decoration:none}
+  .btn-tg{background:var(--tg);color:#fff}
+  .btn-out{background:#fff;color:var(--ink);border:1.5px solid var(--ink);margin-top:16px}
+  .btn-grn{background:var(--grn);color:#fff}
+  .micro{margin-top:8px;text-align:center;font-size:12.5px;color:var(--mut)}
+
+  /* контакти */
+  .info{margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .map{position:relative;aspect-ratio:16/9;background:#e9e4da}
+  .map img{display:block;width:100%;height:100%;object-fit:cover}
+  .map .pin-unused{position:absolute;left:50%;top:44%;transform:translate(-50%,-100%);width:26px;height:26px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--grn);box-shadow:0 3px 8px rgba(0,0,0,.25)}
+  .map .ill{position:absolute;bottom:8px;left:8px;font-size:10.5px;background:rgba(255,255,255,.85);padding:3px 7px;border-radius:5px;color:var(--mut)}
+  .rows{padding:6px 14px}
+  .row{display:flex;align-items:baseline;gap:12px;padding:11px 0;font-size:13.5px;line-height:1.45}
+  .row+.row{border-top:1px solid var(--line)}
+  .row .k{flex:none;width:122px;color:var(--mut);font-size:12.5px}
+
+  /* форма */
+  form{margin-top:16px;display:grid;gap:10px}
+  label{font-size:12.5px;font-weight:600;display:grid;gap:5px}
+  input,select{font:inherit;font-size:16px;padding:13px 12px;border:1px solid #cfd8d4;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+  input:focus,select:focus{outline:2px solid var(--grn);outline-offset:1px;border-color:transparent}
+  .ok{display:none;margin-top:4px;background:var(--grn2);color:var(--grn);border-radius:10px;padding:12px;font-size:13px;line-height:1.45}
+  .ok.show{display:block}
+  .or{text-align:center;font-size:12px;color:var(--mut);margin:14px 0 10px}
+
+  footer{background:var(--soft);padding:22px 0 28px;font-size:12px;line-height:1.55;color:var(--mut)}
+  footer b{color:var(--ink)}
+
+  .sticky{position:fixed;left:0;right:0;bottom:0;padding:8px 18px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:20;transition:transform .25s}
+  .sticky.hide{transform:translateY(110%)}
+  .sticky .btn{max-width:424px;margin:0 auto;padding:12px;font-size:14.5px}
+  body{padding-bottom:64px}
+
+  /* вікно демо */
+  .modal{position:fixed;inset:0;background:rgba(10,20,16,.5);display:none;align-items:flex-end;justify-content:center;z-index:50}
+  .modal.show{display:flex}
+  .sheet{background:#fff;width:100%;max-width:460px;border-radius:18px 18px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+  .sheet h4{font-size:16px}
+  .sheet p{margin-top:8px;font-size:13.5px;line-height:1.5;color:var(--mut)}
+  .sheet .bubble{margin-top:12px;background:#e7eef3;border-radius:10px;padding:10px 12px;font-size:13.5px}
+  .sheet .btn{margin-top:14px}
+  .v{color:var(--demo);font-weight:700;font-size:.85em;margin-left:1px;cursor:help}
+  .fig{position:relative;margin:0}
+  .fig img{display:block;width:100%;height:auto;object-fit:cover}
+  .cap{position:absolute;bottom:8px;left:8px;z-index:3;font-size:10.5px;line-height:1.3;color:#fff;background:rgba(0,0,0,.6);padding:3px 7px;border-radius:5px;max-width:calc(100% - 16px)}
+  .pill{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.25);border-radius:4px;padding:2px 5px;margin-left:6px;vertical-align:2px}
+  .btn-grn .pill,.btn-tg .pill{background:rgba(255,255,255,.25)}
+  .hint{margin-top:10px;font-size:12px;line-height:1.45;color:var(--demo);background:var(--demobg);border-radius:8px;padding:8px 10px}
+  .gen{font-size:11px;color:var(--demo);font-weight:600;margin-bottom:6px}
+</style>
+</head>
+<body>
+<a href="../../index.html#concepts" style="display:block;background:#141414;color:#fff;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;text-align:center;padding:11px 14px">← Усі концепти та послуги</a>
+
+
+<div class="concept"><b>Концепт-проєкт, не сайт працюючої студії.</b> Назва, адреса, телефон, Telegram, схема проїзду, зображення, ціни й умови — демонстраційні. Позначка <span class="v">*</span> — дані, які має підтвердити власник.</div>
+
+<div class="wrap">
+  <!-- Екран 1 -->
+  <header class="top"><b>DETAIL•DNIPRO</b><span>Пн–Сб 09:00–19:00<span class="v">*</span></span></header>
+
+  <div class="badge">Дніпро • Правий берег • За попереднім записом</div>
+  <h1>Детейлінг та базовий автосервіс у Дніпрі з фіксацією ціни до початку робіт</h1>
+  <p class="lead">Полірування, хімчистка, кераміка, антигравійна плівка та планове ТО.</p>
+
+  <div class="proof" id="hero">
+    <div class="card">
+      <h3><span class="num">1</span>Ціну фіксуємо до старту</h3>
+      <p>Ціни «від» — стартовий орієнтир. Точну суму погоджуємо після огляду<span class="v">*</span> вашого авто і не змінюємо без вашої згоди на додаткові роботи.</p>
+      <div class="receipt">
+        <div><span>Полірування кузова</span><span>від 5 500 грн<span class="v">*</span></span></div>
+        <div><span>Керамічний захист</span><span>від 7 000 грн<span class="v">*</span></span></div>
+        <div class="tot"><span>Сума для вашого авто</span><span class="lock">🔒 після огляду</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span>Фотозвіт у Telegram</h3>
+      <p>Надсилаємо фото на кожному етапі роботи.</p>
+      <div class="chat">
+        <div class="msg">Етап 1: мийка та огляд лаку<div class="fig" style="margin-top:6px;border-radius:6px;overflow:hidden"><img src="img/wash.jpg" alt="Ілюстрація: огляд мокрих дверей авто з LED-лампою після мийки" width="1600" height="893" style="aspect-ratio:16/7"><span class="cap" style="font-size:9.5px;bottom:4px;left:4px">Ілюстрація для концепту</span></div><time>10:42</time></div>
+        <div class="msg">Етап 2: полірування кузова<div class="fig" style="margin-top:6px;border-radius:6px;overflow:hidden"><img src="img/process.jpg" alt="Ілюстрація: полірування дверей авто в боксі" width="1600" height="893" style="aspect-ratio:16/7"><span class="cap" style="font-size:9.5px;bottom:4px;left:4px">Ілюстрація для концепту</span></div><time>13:25</time></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span>Бокс у Дніпрі <span class="demo-tag">демо</span></h3>
+      <div class="addr">
+        м. Дніпро, вул. Демонстраційна, 1<br>
+        Пн–Сб: 09:00 – 19:00 (Нд — за попереднім записом)<span class="v">*</span>
+      </div>
+    </div>
+  </div>
+  <div style="margin:18px 0 30px" id="heroCta">
+    <button class="btn btn-tg js-tg" type="button">Записатися на безкоштовний огляд у Telegram<span class="pill">демо</span></button>
+    <p class="micro">Або надішліть фото авто — зорієнтуємо за вартістю за 10 хвилин<span class="v">*</span></p>
+  </div>
+</div>
+
+<!-- Екран 2 -->
+<section id="results">
+  <div class="wrap">
+    <h2>Результат, який видно при денному світлі</h2>
+    <p class="lead">У концепті тут ілюстрації, а не роботи студії. У робочій версії — реальні фото без ретуші, зняті з одного ракурсу до і після.</p>
+
+    <div class="cases">
+      <article class="case">
+        <div class="ba"><div class="l b1"><img src="img/polish_before.jpg" alt="До: тьмяний лак синього седана з павутиною подряпин" draggable="false" width="1600" height="893" loading="lazy" decoding="async"></div><div class="l a1"><img src="img/polish_after.jpg" alt="Після: глянцевий лак синього седана з краплями води на кераміці" draggable="false" width="1600" height="893" loading="lazy" decoding="async"></div>
+          <span class="tag lft">До</span><span class="tag rgt">Після</span>
+          <div class="hd"><span>⇆</span></div></div>
+        <div class="txt">
+          <div class="gen">Ілюстрація, згенерована для концепту</div>
+          <h3>Відновлювальне полірування + кераміка (2 шари)</h3>
+          <p class="was"><i>Було</i><span>дрібна павутина подряпин після мийок, тьмяний колір кузова.</span></p>
+          <p class="now"><i>Стало</i><span>глибокий глянець, гідрофобний ефект та захист лаку.</span></p>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="ba"><div class="l b2"><img src="img/interior_before.jpg" alt="До: світле шкіряне сидіння зі слідами від джинсів і затерте кермо" draggable="false" width="1600" height="893" loading="lazy" decoding="async"></div><div class="l a2"><img src="img/interior_after.jpg" alt="Після: чисте матове світле шкіряне сидіння" draggable="false" width="1600" height="893" loading="lazy" decoding="async"></div>
+          <span class="tag lft">До</span><span class="tag rgt">Після</span>
+          <div class="hd"><span>⇆</span></div></div>
+        <div class="txt">
+          <div class="gen">Ілюстрація, згенерована для концепту</div>
+          <h3>Глибока хімчистка світлого шкіряного салону</h3>
+          <p class="was"><i>Було</i><span>сліди від джинсів, затертість керма, сторонні запахи.</span></p>
+          <p class="now"><i>Стало</i><span>матова чиста шкіра без жирного блиску, свіжий салон за 1 день<span class="v">*</span>.</span></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Екран 3 -->
+<section id="prices">
+  <div class="wrap">
+    <h2>Послуги та орієнтовна вартість</h2>
+    <p class="lead">Ціни «від» — орієнтир, а не фінальна сума для кожного авто. Точну суму погоджуємо після огляду<span class="v">*</span> і не змінюємо без вашої згоди на додаткові роботи.</p>
+
+    <div class="svc">
+      <details><summary><span class="nm">Детейлінг-мийка</span><span class="pr">від 1 800 грн<span class="v">*</span></span><span class="ch">▼</span></summary>
+        <div class="in">Двофазна мийка, очищення дисків від бітуму та металевих вкраплень, твердий віск.</div><div class="term">Термін: 2–3 год<span class="v">*</span></div></details>
+      <details><summary><span class="nm">Хімчистка салону</span><span class="pr">від 3 500 грн<span class="v">*</span></span><span class="ch">▼</span></summary>
+        <div class="in">Очищення сидінь, стелі, підлоги, пластику та багажника безпечною хімією + сушка.</div><div class="term">Термін: 1 день<span class="v">*</span></div></details>
+      <details><summary><span class="nm">Полірування кузова</span><span class="pr">від 5 500 грн<span class="v">*</span></span><span class="ch">▼</span></summary>
+        <div class="in">Видалення дрібних подряпин і голограм, відновлення глибини кольору.</div><div class="term">Термін: 1–2 дні<span class="v">*</span></div></details>
+      <details><summary><span class="nm">Керамічний захист</span><span class="pr">від 7 000 грн<span class="v">*</span></span><span class="ch">▼</span></summary>
+        <div class="in">Нанесення 1–3 шарів кераміки після підготовки кузова, захист від реагентів.</div><div class="term">Термін: від 1 дня<span class="v">*</span></div></details>
+      <details><summary><span class="nm">Антигравійна плівка</span><span class="pr">від 9 500 грн<span class="v">*</span></span><span class="ch">▼</span></summary>
+        <div class="in">Обклеювання зон ризику: капот, фари, бампер, дзеркала, зони під ручками.</div><div class="term">Термін: 1–2 дні<span class="v">*</span></div></details>
+      <details><summary><span class="nm">Базове ТО та діагностика</span><span class="pr">від 1 200 грн<span class="v">*</span></span><span class="ch">▼</span></summary>
+        <div class="in">Заміна мастила і фільтрів, огляд ходової частини перед поїздкою чи сезоном.</div><div class="term">Термін: від 1 год<span class="v">*</span></div></details>
+    </div>
+
+    <a class="btn btn-out" href="#contacts">Уточнити ціну для мого авто</a>
+  </div>
+</section>
+
+<!-- Екран 4 -->
+<section id="contacts">
+  <div class="wrap">
+    <h2>Як нас знайти та записатися</h2>
+
+    <div class="info">
+      <div class="map"><img src="img/map_clean.jpg" alt="Ілюстрація: умовна карта Дніпра з позначкою на правому березі" width="1600" height="893" loading="lazy" decoding="async"><span class="ill" style="top:8px;bottom:auto">Ілюстрація, згенерована для концепту</span></div>
+      <div class="rows">
+        <div class="row"><span class="k">Адреса <span class="demo-tag">демо</span></span><span>м. Дніпро, вул. Демонстраційна, 1</span></div>
+        <div class="row"><span class="k">Графік <span class="demo-tag">демо</span></span><span>Пн–Сб: 09:00 – 19:00<br>Нд — за попереднім записом</span></div>
+        <div class="row"><span class="k">Телефон <span class="demo-tag">демо</span></span><span>+38 (000) 000-00-00</span></div>
+        <div class="row"><span class="k">Telegram <span class="demo-tag">демо</span></span><span>@нік_студії</span></div>
+      </div>
+    </div>
+    <p class="hint">Перед публікацією підставте реальні адресу, телефон, Telegram і графік студії.</p>
+
+    <form id="form" novalidate>
+      <p class="hint" style="margin-top:0">Демо-форма: заявки поки нікуди не надсилаються.</p>
+      <label>Ваше ім’я<input name="name" autocomplete="given-name" placeholder="Олександр" required></label>
+      <label>Телефон або нік у Telegram<input name="contact" placeholder="+38 0__ ___-__-__ або @нік" required></label>
+      <label>Що цікавить?
+        <select name="service">
+          <option>Полірування</option><option>Хімчистка</option><option>Плівка</option><option>ТО</option><option>Інше</option>
+        </select>
+      </label>
+      <button class="btn btn-grn" type="submit">Записатися на огляд<span class="pill">демо</span></button>
+      <div class="ok" id="ok">Демо: дані не надіслано і не збережено. Після підключення інтеграції заявка потраплятиме в таблицю студії.</div>
+    </form>
+
+    <div class="or">або в 1 клік</div>
+    <button class="btn btn-tg js-tg" type="button">Написати одразу в Telegram<span class="pill">демо</span></button>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>DETAIL•DNIPRO — концепт лендингу.</b><br>
+    Навчальний проєкт, не реклама працюючої студії. Назва, адреса, телефон, Telegram, графік, схема проїзду та зображення — демонстраційні; зображення згенеровані для концепту. Ціни, терміни й обіцянки з позначкою <span class="v">*</span> — приклад наповнення, власник має підтвердити їх перед публікацією.
+  </div>
+</footer>
+
+<div class="sticky hide" id="sticky">
+  <button class="btn btn-tg js-tg" type="button">Записатися на огляд у Telegram<span class="pill">демо</span></button>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="sheet">
+    <h4 id="mt">Демо-кнопка: Telegram не підключено</h4>
+    <p>Це концепт. Перед публікацією сюди підставляють реальний Telegram студії, і кнопка відкриватиме діалог з готовим текстом:</p>
+    <div class="bubble">Доброго дня! Хочу дізнатися вартість дітейлінгу в Дніпрі</div>
+    <button class="btn btn-tg" type="button" id="close">Зрозуміло</button>
+  </div>
+</div>
+
+<script>
+// слайдери До / Після
+document.querySelectorAll('.ba').forEach(ba=>{
+  const after=ba.querySelector('.a1,.a2'),hd=ba.querySelector('.hd');let drag=false;
+  const set=x=>{const r=ba.getBoundingClientRect();const p=Math.min(95,Math.max(5,(x-r.left)/r.width*100));after.style.clipPath=`inset(0 0 0 ${p}%)`;hd.style.left=p+'%'};
+  ba.addEventListener('pointerdown',e=>{drag=true;ba.setPointerCapture(e.pointerId);set(e.clientX)});
+  ba.addEventListener('pointermove',e=>{if(drag)set(e.clientX)});
+  ['pointerup','pointercancel'].forEach(t=>ba.addEventListener(t,()=>drag=false));
+});
+// демо-вікно Telegram
+const modal=document.getElementById('modal');
+document.querySelectorAll('.js-tg').forEach(b=>b.addEventListener('click',()=>modal.classList.add('show')));
+document.getElementById('close').addEventListener('click',()=>modal.classList.remove('show'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+// форма (демо)
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  if(!f.name.value.trim()||!f.contact.value.trim()){(f.name.value.trim()?f.contact:f.name).focus();return}
+  document.getElementById('ok').classList.add('show');
+});
+// ховаємо липку кнопку на блоці контактів
+const sticky=document.getElementById('sticky');
+let heroVis=true,contactsVis=false,lastY=scrollY,goingDown=false;
+const upd=()=>sticky.classList.toggle('hide',heroVis||contactsVis||goingDown);
+new IntersectionObserver(([en])=>{heroVis=en.isIntersecting;upd()}).observe(document.getElementById('heroCta'));
+new IntersectionObserver(([en])=>{contactsVis=en.isIntersecting;upd()},{threshold:0}).observe(document.getElementById('contacts'));
+addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-lastY)>8){goingDown=y>lastY;lastY=y;upd()}},{passive:true});
+document.querySelectorAll('.v').forEach(e=>e.title='Демо-дані: потребують підтвердження власником');
+</script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Крихта міста — концепт сайту кав'ярні-пекарні</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  :root{--bg:#fbf7f0;--card:#fff;--cream:#f3ebdd;--ink:#2b1d14;--mut:#7a6656;--coffee:#4a2f1f;--brown:#8a5a3b;--line:#eadfce;--demo:#8a5a00;--demobg:#fff1cc}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  .wrap{max-width:460px;margin:0 auto;padding:0 18px}
+  section{padding:34px 0;scroll-margin-top:8px}
+  h1,h2{font-family:Lora,Georgia,serif;font-weight:700;line-height:1.15}
+  h2{font-size:25px}
+  .lead{margin-top:8px;font-size:14px;line-height:1.5;color:var(--mut)}
+  .v{color:var(--demo);font-weight:700;font-size:.85em;margin-left:1px;cursor:help}
+  .demo-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--demo);background:var(--demobg);border-radius:5px;padding:2px 6px;vertical-align:middle}
+  .gen{font-size:11px;color:var(--demo);font-weight:600}
+  .hint{margin-top:12px;font-size:12px;line-height:1.45;color:var(--demo);background:var(--demobg);border-radius:8px;padding:8px 10px}
+
+  /* плашка концепту */
+  .concept{background:var(--demobg);color:var(--demo);font-size:12px;line-height:1.45;text-align:center;padding:9px 14px;border-bottom:1px solid #f0dfae}
+
+  /* перший екран */
+  .hero{position:relative;max-width:460px;margin:0 auto;aspect-ratio:3/4;max-height:calc(100svh - 70px);min-height:460px;overflow:hidden;background:#d9c7ae}
+  .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,18,10,.9) 0%,rgba(30,18,10,.62) 42%,rgba(30,18,10,0) 70%)}
+  .hero .cap{position:absolute;top:10px;right:10px;z-index:2;font-size:10.5px;color:#fff;background:rgba(0,0,0,.45);padding:3px 7px;border-radius:5px}
+  .hero .brand{position:absolute;top:10px;left:18px;z-index:2;font-family:Lora,serif;font-weight:700;font-size:14px;color:#fff;background:rgba(43,29,20,.45);padding:4px 9px;border-radius:6px}
+  .hero .txt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 18px 22px;color:#fff}
+  .hero .kicker{font-size:12px;font-weight:600;letter-spacing:.04em;color:#f3e3c8}
+  .hero h1{margin-top:6px;font-size:38px}
+  .hero p{margin-top:8px;font-size:15px;line-height:1.45;color:#f6ece0}
+  .hero p.mood{margin-top:4px;font-family:Lora,Georgia,serif;font-style:italic;font-weight:500;font-size:19px;line-height:1.3;color:#fff;text-wrap:balance}
+  .hero .acts{margin-top:16px;display:flex;align-items:center;gap:16px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:15px;padding:15px 18px;border-radius:12px;text-decoration:none;text-align:center}
+  .btn-main{background:#f3ebdd;color:var(--coffee)}
+  .btn-dark{background:var(--coffee);color:#fff}
+  .btn-line{background:#fff;color:var(--coffee);border:1.5px solid var(--coffee)}
+  .btn-block{display:flex;width:100%}
+  .link{color:#fff;font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+  .pill{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:2px 5px;background:rgba(255,255,255,.22)}
+  .btn-line .pill{background:var(--demobg);color:var(--demo)}
+
+  /* меню */
+  .menu{margin-top:18px;display:grid;gap:10px}
+  .item{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px 10px 10px}
+  .item img{width:76px;height:76px;border-radius:10px;object-fit:cover}
+  .item h3{font-size:15px;font-weight:700}
+  .item p{margin-top:3px;font-size:12.5px;line-height:1.4;color:var(--mut)}
+  .item .pr{align-self:center;text-align:right;font-weight:700;font-size:15px;color:var(--coffee);white-space:nowrap}
+  .item .pr small{display:block;font-weight:500;font-size:11.5px;color:var(--mut)}
+  .menu-foot{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .menu-foot .gen{flex:1}
+
+  /* про кав'ярню */
+  .about{background:var(--cream)}
+  .about p.body{margin-top:12px;font-size:15px;line-height:1.6}
+  .chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .chips span{font-size:13px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 12px}
+
+  /* галерея */
+  .gal{margin-top:16px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18px 6px;scrollbar-width:none;scroll-padding:0 18px}
+  .gal::-webkit-scrollbar{display:none}
+  .gal-wrap{max-width:460px;margin:0 auto}
+  .shot{flex:none;width:78%;scroll-snap-align:start;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:#e6d8c3}
+  .shot img{width:100%;height:100%;object-fit:cover}
+  .shot figcaption{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+  .shot b{font-size:14px;color:#fff;background:rgba(43,29,20,.6);padding:4px 9px;border-radius:6px}
+  .shot i{font-style:normal;font-size:10px;color:#fff;background:rgba(0,0,0,.45);padding:3px 6px;border-radius:5px;text-align:right;line-height:1.3}
+  .gal-ctrl{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .dots{display:flex;align-items:center;gap:8px}
+  .dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#d9c7ae;cursor:pointer;transition:width .2s,background .2s}
+  .dots button.on{width:22px;border-radius:5px;background:var(--coffee)}
+  .count{font-size:12.5px;color:var(--mut);font-weight:600;min-width:34px}
+  .arrows{display:flex;gap:8px}
+  .arrows button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--coffee);background:#fff;color:var(--coffee);font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .arrows button:disabled{opacity:.3;cursor:default}
+  .arrows button:not(:disabled):hover{background:var(--coffee);color:#fff}
+
+  /* як знайти */
+  .info{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .map{position:relative;aspect-ratio:16/9;background:#f4ecdc}
+  .map img{width:100%;height:100%;object-fit:cover}
+  .map .ill{position:absolute;left:8px;bottom:8px;font-size:10.5px;background:rgba(255,255,255,.88);color:var(--mut);padding:3px 7px;border-radius:5px}
+  .rows{padding:4px 14px}
+  .row{display:flex;align-items:baseline;gap:12px;padding:11px 0;font-size:14px;line-height:1.45}
+  .row+.row{border-top:1px solid var(--line)}
+  .row .k{flex:none;width:122px;color:var(--mut);font-size:12.5px}
+
+  /* контакт */
+  .contact{background:var(--cream)}
+  .cta-grid{margin-top:16px;display:grid;gap:10px}
+  .note{margin-top:12px;font-size:12.5px;line-height:1.5;color:var(--mut)}
+
+  footer{background:var(--coffee);color:#eadbc8;padding:24px 0 28px;font-size:12px;line-height:1.6}
+  footer b{color:#fff;font-family:Lora,serif;font-size:15px}
+
+  /* липка панель */
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px 18px calc(8px + env(safe-area-inset-bottom));background:rgba(251,247,240,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);transition:transform .25s}
+  .sticky.hide{transform:translateY(110%)}
+  .sticky nav{max-width:424px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .sticky a{display:flex;align-items:center;justify-content:center;height:42px;border-radius:10px;font-weight:700;font-size:13.5px;text-decoration:none;color:var(--coffee);background:#fff;border:1px solid var(--line)}
+  .sticky a.main{background:var(--coffee);color:#fff;border-color:var(--coffee)}
+
+  /* демо-вікно */
+  .modal{position:fixed;inset:0;background:rgba(30,18,10,.5);display:none;align-items:flex-end;justify-content:center;z-index:50}
+  .modal.show{display:flex}
+  .sheet{background:#fff;width:100%;max-width:460px;border-radius:18px 18px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+  .sheet h4{font-size:16px}
+  .sheet p{margin-top:8px;font-size:13.5px;line-height:1.5;color:var(--mut)}
+  .sheet .box{margin-top:12px;background:var(--cream);border-radius:10px;padding:10px 12px;font-size:13.5px}
+  .sheet .btn{margin-top:14px}
+</style>
+</head>
+<body>
+<a href="../../index.html#concepts" style="display:block;background:#141414;color:#fff;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;text-align:center;padding:11px 14px">← Усі концепти та послуги</a>
+
+
+<div class="concept"><b>Концепт-проєкт, не сайт працюючої кав'ярні.</b> Назва, меню, ціни, зображення, адреса, графік і контакти — вигадані. Позначка <span class="v">*</span> — демо-дані.</div>
+
+<!-- 1. Перший екран -->
+<header class="hero">
+  <img src="img/web/hero.jpg" alt="Ілюстрація: капучино, круасан і булочка з корицею на дерев'яному столі" width="1200" height="1600" fetchpriority="high">
+  <span class="brand">Крихта міста</span>
+  <span class="cap">Ілюстрація, згенерована для концепту</span>
+  <div class="txt">
+    <div class="kicker">Кав'ярня-пекарня • Дніпро <span class="demo-tag" style="background:rgba(255,241,204,.9)">демо</span></div>
+    <h1>Крихта міста</h1>
+    <p class="mood">Маленька пауза посеред міського руху.</p>
+    <p>Кава, випічка й короткий сніданок — з собою або за столиком біля вікна.</p>
+    <div class="acts">
+      <a class="btn btn-main" href="#menu">Переглянути меню</a>
+      <a class="link" href="#find">Як нас знайти</a>
+    </div>
+  </div>
+</header>
+
+<!-- 2. Меню -->
+<section id="menu">
+  <div class="wrap">
+    <h2>Популярне меню</h2>
+    <p class="lead">Ціни, склад і вага — демонстраційні<span class="v">*</span>. Наявність випічки краще уточнити перед візитом.</p>
+
+    <div class="menu">
+      <article class="item">
+        <img src="img/web/menu_croissant.jpg" alt="Круасан" width="800" height="800" loading="lazy">
+        <div><h3>Круасан</h3><p>Листкове тісто, вершкове масло</p></div>
+        <div class="pr">65 грн<span class="v">*</span><small>80 г</small></div>
+      </article>
+      <article class="item">
+        <img src="img/web/menu_cinnamon.jpg" alt="Булочка з корицею" width="800" height="800" loading="lazy">
+        <div><h3>Булочка з корицею</h3><p>Дріжджове тісто, кориця, цукрова глазур</p></div>
+        <div class="pr">70 грн<span class="v">*</span><small>110 г</small></div>
+      </article>
+      <article class="item">
+        <img src="img/web/menu_tart.jpg" alt="Ягідний тарт" width="800" height="800" loading="lazy">
+        <div><h3>Ягідний тарт</h3><p>Пісочне тісто, ванільний крем, малина, чорниця</p></div>
+        <div class="pr">110 грн<span class="v">*</span><small>120 г</small></div>
+      </article>
+      <article class="item">
+        <img src="img/web/menu_sourdough.jpg" alt="Хліб на заквасці" width="800" height="800" loading="lazy">
+        <div><h3>Хліб на заквасці</h3><p>Пшеничне борошно, закваска, вода, сіль</p></div>
+        <div class="pr">95 грн<span class="v">*</span><small>500 г</small></div>
+      </article>
+      <article class="item">
+        <img src="img/web/menu_cappuccino.jpg" alt="Капучино" width="800" height="800" loading="lazy">
+        <div><h3>Капучино</h3><p>Еспресо, молоко</p></div>
+        <div class="pr">70 грн<span class="v">*</span><small>250 мл</small></div>
+      </article>
+      <article class="item">
+        <img src="img/web/menu_filter.jpg" alt="Фільтр-кава" width="800" height="800" loading="lazy">
+        <div><h3>Фільтр-кава</h3><p>Кава, заварена через фільтр</p></div>
+        <div class="pr">60 грн<span class="v">*</span><small>300 мл</small></div>
+      </article>
+    </div>
+
+    <div class="menu-foot">
+      <span class="gen">Фото меню — ілюстрації, згенеровані для концепту</span>
+      <a class="btn btn-line" href="#contact" style="padding:11px 14px;font-size:14px">Уточнити наявність</a>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Про кав'ярню -->
+<section class="about" id="about">
+  <div class="wrap">
+    <h2>Про кав'ярню</h2>
+    <p class="lead">Формат вигаданий — так виглядала б концепція закладу.</p>
+    <p class="body">Невелика кав'ярня-пекарня на кілька столиків. Сюди заходять по каву з собою дорогою на роботу, на короткий сніданок або посидіти пів години біля вікна. Світлий зал, дерево, тепле світло й спокійна атмосфера.</p>
+    <div class="chips"><span>Кава з собою</span><span>Кілька столиків</span><span>Випічка до кави</span></div>
+  </div>
+</section>
+
+<!-- 4. Фото -->
+<section id="photos">
+  <div class="wrap">
+    <h2>Як у нас виглядає</h2>
+    <p class="lead">Усі фото — ілюстрації, згенеровані для концепту, а не реальні знімки закладу.</p>
+  </div>
+  <div class="gal-wrap">
+    <div class="gal" id="gal" tabindex="0" aria-label="Галерея, гортайте стрілками">
+      <figure class="shot"><img src="img/web/gal_vitrina.jpg" alt="Ілюстрація: вітрина з випічкою" width="1200" height="1600" loading="lazy"><figcaption><b>Вітрина</b><i>Ілюстрація<br>для концепту</i></figcaption></figure>
+      <figure class="shot"><img src="img/web/gal_interior.jpg" alt="Ілюстрація: світлий зал кав'ярні" width="1200" height="1600" loading="lazy"><figcaption><b>Зал</b><i>Ілюстрація<br>для концепту</i></figcaption></figure>
+      <figure class="shot"><img src="img/web/gal_pastry.jpg" alt="Ілюстрація: асорті випічки на столі" width="1200" height="1600" loading="lazy"><figcaption><b>Випічка</b><i>Ілюстрація<br>для концепту</i></figcaption></figure>
+      <figure class="shot"><img src="img/web/gal_coffee.jpg" alt="Ілюстрація: бариста готує капучино" width="1200" height="1600" loading="lazy"><figcaption><b>Кава</b><i>Ілюстрація<br>для концепту</i></figcaption></figure>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="gal-ctrl">
+      <div class="dots" id="dots" role="tablist" aria-label="Фото галереї"></div>
+      <span class="count" id="count" aria-live="polite">1 / 4</span>
+      <div class="arrows">
+        <button type="button" id="prev" aria-label="Попереднє фото">←</button>
+        <button type="button" id="next" aria-label="Наступне фото">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Як знайти -->
+<section id="find" style="padding-top:10px">
+  <div class="wrap">
+    <h2>Як нас знайти</h2>
+    <div class="info">
+      <div class="map"><img src="img/web/map.jpg" alt="Ілюстрація: умовна схема району з парком, набережною і зупинкою" width="1600" height="893" loading="lazy"><span class="ill">Схема-ілюстрація для концепту</span></div>
+      <div class="rows">
+        <div class="row"><span class="k">Адреса <span class="demo-tag">демо</span></span><span>м. Дніпро, вул. Демонстраційна, 7</span></div>
+        <div class="row"><span class="k">Орієнтир <span class="demo-tag">демо</span></span><span>Біля парку, поруч зупинка</span></div>
+        <div class="row"><span class="k">Графік <span class="demo-tag">демо</span></span><span>Щодня 08:00 – 20:00</span></div>
+      </div>
+    </div>
+    <p class="hint">Перед публікацією підставте реальні адресу, графік і схему проїзду.</p>
+  </div>
+</section>
+
+<!-- 6. Контакт -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Уточнити наявність або замовити</h2>
+    <p class="lead">Напишіть або зателефонуйте — так найшвидше дізнатися, чи є потрібна випічка, і домовитися про замовлення.</p>
+    <div class="info" style="margin-top:14px">
+      <div class="rows">
+        <div class="row"><span class="k">Телефон <span class="demo-tag">демо</span></span><span>+38 (000) 000-00-00</span></div>
+        <div class="row"><span class="k">Telegram <span class="demo-tag">демо</span></span><span>@нік_кавʼярні</span></div>
+      </div>
+    </div>
+    <div class="cta-grid">
+      <button class="btn btn-dark btn-block js-demo" type="button" data-kind="call">Зателефонувати <span class="pill">демо</span></button>
+      <button class="btn btn-line btn-block js-demo" type="button" data-kind="tg">Написати в Telegram <span class="pill">демо</span></button>
+    </div>
+    <p class="note">Контакти демонстраційні: кнопки відкривають пояснення, а не дзвінок чи чат. Онлайн-замовлення в концепті немає — сайт нічого не надсилає.</p>
+  </div>
+</section>
+
+<!-- 7. Підвал -->
+<footer>
+  <div class="wrap">
+    <b>Крихта міста — концепт сайту</b><br>
+    Навчальний проєкт, не реклама працюючої кав'ярні. Назва, меню, ціни, склад, вага, зображення, адреса, графік і контакти — вигадані. Фото — ілюстрації, згенеровані для концепту.
+  </div>
+</footer>
+
+<div class="sticky hide" id="sticky">
+  <nav>
+    <a class="main" href="#menu">Меню</a>
+    <a href="#find">Адреса</a>
+    <a href="#contact">Зв'язатися</a>
+  </nav>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="sheet">
+    <h4 id="mt">Демо-кнопка</h4>
+    <p id="mtext"></p>
+    <div class="box" id="mbox"></div>
+    <button class="btn btn-dark btn-block" type="button" id="close">Зрозуміло</button>
+  </div>
+</div>
+
+<script>
+// демо-кнопки
+const modal=document.getElementById('modal'),mtext=document.getElementById('mtext'),mbox=document.getElementById('mbox');
+const texts={
+  call:['Це концепт: дзвінок не підключено. Перед публікацією сюди підставляють реальний номер кав\'ярні, і кнопка відкриватиме набір номера.','Телефон: +38 (000) 000-00-00 — демо'],
+  tg:['Це концепт: Telegram не підключено. Перед публікацією сюди підставляють реальний нік кав\'ярні, і кнопка відкриватиме чат з готовим текстом:','Доброго дня! Хочу уточнити наявність випічки на сьогодні.']
+};
+document.querySelectorAll('.js-demo').forEach(b=>b.addEventListener('click',()=>{const t=texts[b.dataset.kind];mtext.textContent=t[0];mbox.textContent=t[1];modal.classList.add('show')}));
+document.getElementById('close').addEventListener('click',()=>modal.classList.remove('show'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+// липка панель: прихована на першому екрані, при прокрутці вниз і біля контактів/підвалу
+const sticky=document.getElementById('sticky');
+let heroVis=true,endVis=false,lastY=scrollY,down=false;
+const upd=()=>sticky.classList.toggle('hide',heroVis||endVis||down);
+new IntersectionObserver(([e])=>{heroVis=e.isIntersecting;upd()},{threshold:.35}).observe(document.querySelector('.hero'));
+const endSet=new Set();
+const endObs=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?endSet.add(e.target):endSet.delete(e.target));endVis=endSet.size>0;upd()});
+['contact'].forEach(id=>endObs.observe(document.getElementById(id)));endObs.observe(document.querySelector('footer'));
+addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-lastY)>8){down=y>lastY;lastY=y;upd()}},{passive:true});
+document.querySelectorAll('.v').forEach(e=>e.title='Демо-дані концепту');
+// галерея: стрілки, точки, лічильник
+const gal=document.getElementById('gal'),shots=[...gal.querySelectorAll('.shot')],dots=document.getElementById('dots'),
+      prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count');
+let cur=0;
+shots.forEach((sh,i)=>{const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Фото '+(i+1)+': '+sh.querySelector('b').textContent);d.addEventListener('click',()=>go(i));dots.appendChild(d)});
+const go=i=>{i=Math.max(0,Math.min(shots.length-1,i));gal.scrollTo({left:shots[i].offsetLeft-shots[0].offsetLeft,behavior:'smooth'})};
+const mark=()=>{const x=gal.scrollLeft;let best=0,bd=1e9;shots.forEach((sh,i)=>{const d=Math.abs(sh.offsetLeft-shots[0].offsetLeft-x);if(d<bd){bd=d;best=i}});
+  if(gal.scrollLeft+gal.clientWidth>=gal.scrollWidth-4)best=shots.length-1;
+  cur=best;[...dots.children].forEach((d,i)=>{d.classList.toggle('on',i===cur);d.setAttribute('aria-current',i===cur)});
+  count.textContent=(cur+1)+' / '+shots.length;prev.disabled=cur===0;next.disabled=cur===shots.length-1};
+prev.addEventListener('click',()=>go(cur-1));next.addEventListener('click',()=>go(cur+1));
+gal.addEventListener('scroll',()=>{clearTimeout(gal._t);gal._t=setTimeout(mark,60)},{passive:true});
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+mark();
+</script>
+</body>
+</html>
