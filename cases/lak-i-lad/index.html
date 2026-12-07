@@ -107,10 +107,25 @@
   .sheet h3{font-size:16px;font-weight:700}
   .sheet p{margin-top:8px;font-size:14px;line-height:1.5;color:var(--mut)}
   .sheet .btn{margin-top:16px}
+  /* Закріплена панель унизу не повинна ховати елемент у фокусі */
+  html{scroll-padding-bottom:84px}
+
+  /* Перевірка UI UX Pro Max: мінімальні розміри, зона натискання */
+  .demo-tag{font-size:11px!important}
+  .ava-cap,.map .ill{font-size:11.5px!important}
+  .dots{gap:0!important}
+  .dots button{width:24px!important;height:44px!important;border-radius:0!important;background:none!important;display:flex;align-items:center;justify-content:center}
+  .dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:#d8cdc2;transition:width .2s,background .2s}
+  .dots button.on::before{width:20px;border-radius:5px;background:var(--acc)}
+  /* Повага до системного налаштування «зменшити рух» */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto!important}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  }
 </style>
 </head>
 <body>
-<a href="../../index.html#concepts" style="display:block;background:#141414;color:#fff;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;text-align:center;padding:11px 14px">← Усі концепти та послуги</a>
+<a href="../../index.html#concepts" style="display:flex;align-items:center;justify-content:center;min-height:44px;background:#141414;color:#fff;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;text-align:center;padding:12px 14px">← Усі концепти та послуги</a>
 
 
 <div class="concept"><b>Концепт-проєкт, не сторінка реального майстра.</b> Назва, ціни, зображення, адреса, графік і контакти — демонстраційні.</div>
@@ -234,7 +249,7 @@
   // галерея
   const track=$('track'),slides=[...track.querySelectorAll('.slide')],dots=$('dots'),prev=$('prev'),next=$('next'),count=$('count');let cur=0;
   slides.forEach((s,i)=>{const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Робота '+(i+1)+': '+s.querySelector('figcaption').textContent);d.addEventListener('click',()=>go(i));dots.appendChild(d)});
-  const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));track.scrollTo({left:slides[i].offsetLeft-slides[0].offsetLeft,behavior:'smooth'})};
+  const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));track.scrollTo({left:slides[i].offsetLeft-slides[0].offsetLeft,behavior:(matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth')})};
   const mark=()=>{const x=track.scrollLeft;let best=0,bd=1e9;slides.forEach((s,i)=>{const d=Math.abs(s.offsetLeft-slides[0].offsetLeft-x);if(d<bd){bd=d;best=i}});
     cur=best;[...dots.children].forEach((d,i)=>{d.classList.toggle('on',i===cur);d.setAttribute('aria-current',i===cur)});
     count.textContent=(cur+1)+' / '+slides.length;prev.disabled=cur===0;next.disabled=cur===slides.length-1};

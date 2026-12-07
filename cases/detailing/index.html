@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
-  :root{--bg:#fff;--soft:#f3f5f4;--ink:#14201c;--mut:#5f6b67;--grn:#0f6b4f;--grn2:#e3f2ec;--line:#e2e7e5;--tg:#229ed9;--demo:#8a5a00;--demobg:#fff4d6}
+  :root{--bg:#fff;--soft:#f3f5f4;--ink:#14201c;--mut:#5f6b67;--grn:#0f6b4f;--grn2:#e3f2ec;--line:#e2e7e5;--tg:#1a76ad;--demo:#8a5a00;--demobg:#fff4d6}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -127,10 +127,27 @@
   .btn-grn .pill,.btn-tg .pill{background:rgba(255,255,255,.25)}
   .hint{margin-top:10px;font-size:12px;line-height:1.45;color:var(--demo);background:var(--demobg);border-radius:8px;padding:8px 10px}
   .gen{font-size:11px;color:var(--demo);font-weight:600;margin-bottom:6px}
+  /* Закріплена панель унизу не повинна ховати елемент у фокусі */
+  html{scroll-padding-bottom:84px}
+
+  /* Перевірка UI UX Pro Max: заголовки карток, контраст, мінімальні розміри */
+  .card h2.ct{font-family:inherit;font-size:14px;font-weight:700;line-height:1.3;display:flex;align-items:center;gap:8px}
+  .msg time{color:#5f6e78!important;font-size:11px!important}
+  .pill{background:rgba(0,0,0,.22)!important;font-size:11px!important}
+  .demo-tag{font-size:11px!important}
+  .cap,.ba .tag,.ill,.gen{font-size:11.5px!important}
+  .msg .cap{font-size:11px!important}
+  .svc summary{min-height:44px}
+  .sticky .btn{min-height:46px;padding:12px!important}
+  /* Повага до системного налаштування «зменшити рух» */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto!important}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  }
 </style>
 </head>
 <body>
-<a href="../../index.html#concepts" style="display:block;background:#141414;color:#fff;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;text-align:center;padding:11px 14px">← Усі концепти та послуги</a>
+<a href="../../index.html#concepts" style="display:flex;align-items:center;justify-content:center;min-height:44px;background:#141414;color:#fff;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;text-align:center;padding:12px 14px">← Усі концепти та послуги</a>
 
 
 <div class="concept"><b>Концепт-проєкт, не сайт працюючої студії.</b> Назва, адреса, телефон, Telegram, схема проїзду, зображення, ціни й умови — демонстраційні. Позначка <span class="v">*</span> — дані, які має підтвердити власник.</div>
@@ -145,7 +162,7 @@
 
   <div class="proof" id="hero">
     <div class="card">
-      <h3><span class="num">1</span>Ціну фіксуємо до старту</h3>
+      <h2 class="ct"><span class="num">1</span>Ціну фіксуємо до старту</h2>
       <p>Ціни «від» — стартовий орієнтир. Точну суму погоджуємо після огляду<span class="v">*</span> вашого авто і не змінюємо без вашої згоди на додаткові роботи.</p>
       <div class="receipt">
         <div><span>Полірування кузова</span><span>від 5 500 грн<span class="v">*</span></span></div>
@@ -155,7 +172,7 @@
     </div>
 
     <div class="card">
-      <h3><span class="num">2</span>Фотозвіт у Telegram</h3>
+      <h2 class="ct"><span class="num">2</span>Фотозвіт у Telegram</h2>
       <p>Надсилаємо фото на кожному етапі роботи.</p>
       <div class="chat">
         <div class="msg">Етап 1: мийка та огляд лаку<div class="fig" style="margin-top:6px;border-radius:6px;overflow:hidden"><img src="img/wash.jpg" alt="Ілюстрація: огляд мокрих дверей авто з LED-лампою після мийки" width="1600" height="893" style="aspect-ratio:16/7"><span class="cap" style="font-size:9.5px;bottom:4px;left:4px">Ілюстрація для концепту</span></div><time>10:42</time></div>
@@ -164,7 +181,7 @@
     </div>
 
     <div class="card">
-      <h3><span class="num">3</span>Бокс у Дніпрі <span class="demo-tag">демо</span></h3>
+      <h2 class="ct"><span class="num">3</span>Бокс у Дніпрі <span class="demo-tag">демо</span></h2>
       <div class="addr">
         м. Дніпро, вул. Демонстраційна, 1<br>
         Пн–Сб: 09:00 – 19:00 (Нд — за попереднім записом)<span class="v">*</span>

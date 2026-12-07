@@ -27,7 +27,7 @@
   .concept{background:var(--demobg);color:var(--demo);font-size:12px;line-height:1.45;text-align:center;padding:9px 14px;border-bottom:1px solid #f0dfae}
 
   /* перший екран */
-  .hero{position:relative;max-width:460px;margin:0 auto;aspect-ratio:3/4;max-height:calc(100svh - 70px);min-height:460px;overflow:hidden;background:#d9c7ae}
+  .hero{position:relative;max-width:460px;width:100%;margin:0 auto;height:clamp(460px,min(133.33vw,613px),calc(100svh - 70px));overflow:hidden;background:#d9c7ae}
   .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,18,10,.9) 0%,rgba(30,18,10,.62) 42%,rgba(30,18,10,0) 70%)}
   .hero .cap{position:absolute;top:10px;right:10px;z-index:2;font-size:10.5px;color:#fff;background:rgba(0,0,0,.45);padding:3px 7px;border-radius:5px}
@@ -116,10 +116,33 @@
   .sheet p{margin-top:8px;font-size:13.5px;line-height:1.5;color:var(--mut)}
   .sheet .box{margin-top:12px;background:var(--cream);border-radius:10px;padding:10px 12px;font-size:13.5px}
   .sheet .btn{margin-top:14px}
+  /* Закріплена панель унизу не повинна ховати елемент у фокусі */
+  html{scroll-padding-bottom:84px}
+
+  /* Перевірка UI UX Pro Max: контраст, мінімальні розміри, зона натискання */
+  .hero .brand{background:rgba(43,29,20,.62)!important}
+  .shot i{background:rgba(0,0,0,.62)!important;font-size:11px!important}
+  .demo-tag{font-size:11px!important}
+  .pill{font-size:11px!important}
+  .gen,.hero .cap,.map .ill{font-size:11.5px!important}
+  .hero .cap{max-width:calc(100% - 160px);text-align:right;line-height:1.3}
+  @media (max-width:359px){.hero .acts{gap:12px}.hero .btn-main{padding:14px 13px}.hero .link{white-space:nowrap}}
+  .link{display:inline-flex;align-items:center;min-height:44px}
+  .menu-foot .btn{padding:13px 14px!important}
+  .sticky a{height:44px!important}
+  .dots{gap:0!important}
+  .dots button{width:24px!important;height:44px!important;border-radius:0!important;background:none!important;display:flex;align-items:center;justify-content:center}
+  .dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:#d9c7ae;transition:width .2s,background .2s}
+  .dots button.on::before{width:20px;border-radius:5px;background:var(--coffee)}
+  /* Повага до системного налаштування «зменшити рух» */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto!important}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  }
 </style>
 </head>
 <body>
-<a href="../../index.html#concepts" style="display:block;background:#141414;color:#fff;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;text-align:center;padding:11px 14px">← Усі концепти та послуги</a>
+<a href="../../index.html#concepts" style="display:flex;align-items:center;justify-content:center;min-height:44px;background:#141414;color:#fff;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;text-align:center;padding:12px 14px">← Усі концепти та послуги</a>
 
 
 <div class="concept"><b>Концепт-проєкт, не сайт працюючої кав'ярні.</b> Назва, меню, ціни, зображення, адреса, графік і контакти — вигадані. Позначка <span class="v">*</span> — демо-дані.</div>
@@ -308,7 +331,7 @@ const gal=document.getElementById('gal'),shots=[...gal.querySelectorAll('.shot')
       prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count');
 let cur=0;
 shots.forEach((sh,i)=>{const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Фото '+(i+1)+': '+sh.querySelector('b').textContent);d.addEventListener('click',()=>go(i));dots.appendChild(d)});
-const go=i=>{i=Math.max(0,Math.min(shots.length-1,i));gal.scrollTo({left:shots[i].offsetLeft-shots[0].offsetLeft,behavior:'smooth'})};
+const go=i=>{i=Math.max(0,Math.min(shots.length-1,i));gal.scrollTo({left:shots[i].offsetLeft-shots[0].offsetLeft,behavior:(matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth')})};
 const mark=()=>{const x=gal.scrollLeft;let best=0,bd=1e9;shots.forEach((sh,i)=>{const d=Math.abs(sh.offsetLeft-shots[0].offsetLeft-x);if(d<bd){bd=d;best=i}});
   if(gal.scrollLeft+gal.clientWidth>=gal.scrollWidth-4)best=shots.length-1;
   cur=best;[...dots.children].forEach((d,i)=>{d.classList.toggle('on',i===cur);d.setAttribute('aria-current',i===cur)});
