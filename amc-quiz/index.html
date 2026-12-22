@@ -18,13 +18,13 @@ header{display:flex;align-items:center;justify-content:space-between;padding:14p
 .logo{height:38px;width:auto}
 .city{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#157265;background:#eaf5f2;border-radius:99px;padding:7px 11px}
 .main{flex:1;display:flex;flex-direction:column}
-.hero{position:relative;height:300px;border-radius:20px;overflow:hidden;background:#eaf5f2;order:-1}
+.hero{position:relative;flex:1 1 clamp(180px,calc(100vh - 520px),480px);flex-basis:clamp(180px,calc(100dvh - 520px),480px);min-height:180px;max-height:480px;border-radius:20px;overflow:hidden;background:#eaf5f2;order:-1}
 .hero>img{width:100%;height:100%;object-fit:cover;object-position:60% 35%}
 .doc{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);border-radius:14px;padding:8px 14px 8px 10px;line-height:1.25}
 .doc img{width:40px;height:40px;border-radius:50%;object-fit:cover}
 .doc b{display:block;font-size:13px}
 .doc span{font-size:11px;font-weight:500;color:#4a5e5a}
-.text{display:flex;flex-direction:column;flex:1}
+.text{display:flex;flex-direction:column;flex:none}
 .eyebrow{margin-top:20px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#157265}
 h1{margin:8px 0 0;font-size:28px;line-height:1.16;font-weight:700;letter-spacing:-.01em}
 .sub{margin:8px 0 0;font-size:15px;line-height:1.45;color:#3e524e}
@@ -44,8 +44,8 @@ h1{margin:8px 0 0;font-size:28px;line-height:1.16;font-weight:700;letter-spacing
   .logo{height:56px}
   .city{font-size:14px;gap:8px;padding:10px 16px}
   .main{flex-direction:row;align-items:center;gap:64px;padding:48px 0 56px}
-  .text{flex:0 1 600px;max-width:600px}
-  .hero{order:0;flex:1;min-width:0;height:min(660px,calc(100vh - 200px));min-height:520px;border-radius:28px}
+  .text{flex:0 1 600px;max-width:600px;display:flex}
+  .hero{order:0;flex:1;min-width:0;height:min(660px,calc(100vh - 200px));min-height:520px;max-height:none;border-radius:28px}
   .hero>img{object-position:55% 50%}
   .doc{left:24px;bottom:24px;gap:14px;border-radius:18px;padding:12px 20px 12px 12px}
   .doc img{width:60px;height:60px}
