@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
 <title>AMC AI — quiz, ekran startowy (projekt)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,6 +12,7 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#fff}
+::selection{background:#cfe9e3;color:#10302c}
 body{font-family:Montserrat,system-ui,sans-serif;color:#10302c;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 .wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding:0 18px}
@@ -26,11 +28,11 @@ header{display:flex;align-items:center;justify-content:space-between;padding:14p
 .doc span{font-size:11px;font-weight:500;color:#4a5e5a}
 .text{display:flex;flex-direction:column;flex:none}
 .eyebrow{margin-top:20px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#157265}
-h1{margin:8px 0 0;font-size:28px;line-height:1.16;font-weight:700;letter-spacing:-.01em}
+h1{margin:8px 0 0;font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
 .sub{margin:8px 0 0;font-size:15px;line-height:1.45;color:#3e524e}
 .ftitle{margin:16px 0 8px;font-size:13px;font-weight:700}
 .feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.feat{display:flex;align-items:center;gap:9px;background:#f3f8f7;border-radius:12px;padding:10px;font-size:12.5px;font-weight:600;line-height:1.25}
+.feat{display:flex;align-items:center;gap:10px;min-height:56px;background:#f3f8f7;border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:600;line-height:1.25}
 .feat svg{flex-shrink:0;width:20px;height:20px}
 .l{display:none}
 .act{margin-top:auto;padding:18px 0 20px;display:flex;flex-direction:column;gap:9px}
@@ -51,11 +53,11 @@ h1{margin:8px 0 0;font-size:28px;line-height:1.16;font-weight:700;letter-spacing
   .doc img{width:60px;height:60px}
   .doc b{font-size:16px}.doc span{font-size:13px}
   .eyebrow{margin-top:0;font-size:13px;letter-spacing:.1em}
-  h1{margin-top:16px;font-size:52px;line-height:1.1;letter-spacing:-.02em}
+  h1{margin-top:16px;font-size:56px;line-height:1.1;letter-spacing:-.02em}
   .sub{margin-top:16px;font-size:19px;line-height:1.5}
   .ftitle{margin:28px 0 12px;font-size:15px}
   .feats{gap:12px}
-  .feat{gap:12px;border-radius:14px;padding:16px;font-size:15px;line-height:1.3}
+  .feat{gap:12px;min-height:72px;border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.3}
   .feat svg{width:24px;height:24px}
   .s{display:none}.l{display:inline}
   .act{margin-top:28px;padding:0;flex-direction:row;align-items:center;gap:20px}
@@ -75,15 +77,15 @@ h1{margin:8px 0 0;font-size:28px;line-height:1.16;font-weight:700;letter-spacing
   <main class="main">
     <div class="text">
       <div class="eyebrow">Nowoczesna diagnostyka profilaktyczna</div>
-      <h1>Jak dobrze znasz swój aktualny stan zdrowia?</h1>
-      <p class="sub">Odpowiedz na krótki test o swoim zdrowiu.</p>
+      <h1>Jak dobrze znasz swój stan zdrowia?</h1>
+      <p class="sub">Wypełnij test o&nbsp;swoim zdrowiu.</p>
 
-      <div class="ftitle">Kompleksowe badanie całego ciała</div>
+      <div class="ftitle">Kompleksowe badanie USG całego ciała</div>
       <div class="feats">
-        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="#157265" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8M12 8v8"/></svg>Ponad 20 narządów</div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="#157265" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8M12 8v8"/></svg>Do 20 narządów</div>
         <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="#157265" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>60 minut</div>
-        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="#157265" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><span><span class="s">Lekarz radiolog + AI</span><span class="l">Lekarz radiolog + sztuczna inteligencja (AI)</span></span></div>
-        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="#157265" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l1 2h2v14H6V6h2z"/><path d="M9 12l2 2 4-4"/></svg><span><span class="s">Raport i zalecenia lekarza</span><span class="l">Szczegółowy raport i zalecenia lekarza</span></span></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="#157265" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><span><span class="s">Lekarz radiolog&nbsp;+&nbsp;AI</span><span class="l">Lekarz radiolog + sztuczna inteligencja&nbsp;(AI)</span></span></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="#157265" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l1 2h2v14H6V6h2z"/><path d="M9 12l2 2 4-4"/></svg><span><span class="s">Raport i&nbsp;zalecenia lekarza</span><span class="l">Szczegółowy raport i&nbsp;zalecenia lekarza</span></span></div>
       </div>
 
       <div class="act">
