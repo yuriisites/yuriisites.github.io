@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дизайн квізів: 5 стилів на вибір | Yurii Digital</title>
+<meta name="description" content="Один квіз у п’яти стилях: від світлого фотореалістичного до темного кінематографічного. Версії для комп’ютера й телефона.">
+<link rel="canonical" href="https://yuriisites.github.io/design/quiz/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yurii Digital">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://yuriisites.github.io/design/quiz/">
+<meta property="og:title" content="Дизайн квізів: 5 стилів на вибір | Yurii Digital">
+<meta property="og:description" content="Один квіз у п’яти стилях: від світлого фотореалістичного до темного кінематографічного. Версії для комп’ютера й телефона.">
+<meta property="og:image" content="https://yuriisites.github.io/assets/og/design-quiz.jpg">
+<meta property="og:image:secure_url" content="https://yuriisites.github.io/assets/og/design-quiz.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="П’ять стилів дизайну одного квізу">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Дизайн квізів: 5 стилів на вибір | Yurii Digital">
+<meta name="twitter:description" content="Один квіз у п’яти стилях: від світлого фотореалістичного до темного кінематографічного. Версії для комп’ютера й телефона.">
+<meta name="twitter:image" content="https://yuriisites.github.io/assets/og/design-quiz.jpg">
+<meta name="twitter:image:alt" content="П’ять стилів дизайну одного квізу">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#141414;--mut:#5f5f66;--acc:#2b4bff;--acc-d:#1f3be0;--acc-l:#e9edff;--line:#e5e3dd}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Onest,system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{max-width:1080px;margin:0 auto;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:17px}
+.brand img{width:32px;height:32px}
+.back{font-weight:600;font-size:15px;color:var(--mut);text-decoration:none;padding:12px 0;min-height:44px;display:inline-flex;align-items:center}
+.back:hover{color:var(--ink)}
+main{max-width:1080px;margin:0 auto;padding:8px 18px 64px;display:grid;gap:40px;grid-template-columns:1fr}
+.k{display:inline-block;font-size:14px;font-weight:700;padding:7px 13px;border-radius:99px;background:var(--acc-l);color:var(--acc)}
+h1{margin-top:16px;font-size:clamp(32px,6vw,54px);line-height:1.05;font-weight:800;letter-spacing:-.03em}
+.lead{margin-top:16px;font-size:18px;color:var(--mut);max-width:560px}
+ul{margin-top:22px;padding:0;list-style:none;display:grid;gap:10px}
+li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+li:before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none;font-size:16px;transition:background .15s}
+.btn:hover{background:var(--acc-d)}
+.btn:focus-visible,.back:focus-visible,.brand:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn svg{width:20px;height:20px}
+.cta{margin-top:28px}
+.phone{justify-self:center;width:min(340px,100%);border-radius:44px;border:10px solid #141414;background:#141414;overflow:hidden;box-shadow:0 40px 70px -35px rgba(0,0,0,.55)}
+.phone video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:34px;background:#222}
+.offer{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:18px;grid-template-columns:1fr}
+.offer h2{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.row{display:grid;gap:4px}
+.row b{font-size:22px;font-weight:800}
+.row span{color:var(--mut);font-size:15px}
+.note{color:var(--mut);font-size:15px}
+@media (min-width:860px){main{grid-template-columns:1.15fr .85fr;align-items:center;padding-top:24px}.offer{grid-template-columns:1.2fr 1fr 1fr 1.6fr;align-items:center}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.hero{max-width:760px}
+.gal{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
+.gal.v{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gal.w{grid-template-columns:1fr}
+.gal.f{grid-template-columns:1fr}
+.gal.p{grid-template-columns:repeat(2,minmax(0,1fr))}
+.it{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.it video,.it img{display:block;width:100%;height:auto;background:#1b1b1b}
+.it.ph video,.it.ph img{aspect-ratio:9/16;object-fit:cover}
+.it a{display:block}
+.it figcaption{padding:12px 16px 14px;font-weight:700;font-size:15px}
+.it figcaption span{display:block;font-weight:500;color:var(--mut);font-size:14px;margin-top:2px}
+.sec h2{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
+.sec{display:grid}
+@media (min-width:860px){main{grid-template-columns:1fr!important}.gal.v{grid-template-columns:repeat(4,minmax(0,1fr))}.gal.w{grid-template-columns:repeat(2,minmax(0,1fr))}.gal.p{grid-template-columns:repeat(3,minmax(0,1fr))}.gal.l{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.gal.p{grid-template-columns:1fr}.gal.v{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gal.l{grid-template-columns:1fr}.it figcaption{padding:10px 12px;font-size:14px}}
+.st{display:grid;gap:16px}
+.st h2{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.st h2 span{color:var(--acc);margin-right:10px}
+.st p{color:var(--mut);margin-top:4px;max-width:620px}
+.pair{display:grid;gap:18px;grid-template-columns:minmax(0,3.62fr) minmax(0,1fr)}
+.pair a{display:block;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.pair a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.pair img{display:block;width:100%;height:auto}
+.steps{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:20px}
+.steps h2{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.steps ol{margin:0;padding:0;display:grid;gap:18px;counter-reset:s}
+.steps li{display:block;font-weight:400;color:var(--mut);counter-increment:s}
+.steps li:before{content:counter(s);display:block;width:auto;height:auto;background:none;margin:0;color:var(--acc);font-weight:800;font-size:22px}
+.steps b{display:block;color:var(--ink)}
+@media (min-width:860px){.steps ol{grid-template-columns:repeat(3,1fr);gap:28px}}
+@media (min-width:641px){.pair a.m img{height:100%;object-fit:cover}}
+@media (max-width:640px){.pair{grid-template-columns:1fr}.pair a.m{width:68%;justify-self:center}.steps{padding:24px 18px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="">Yurii Digital</a>
+  <a class="back" href="/">← Усі роботи</a>
+</header>
+<main>
+  <section class="hero">
+    <span class="k">Дизайн · Квізи</span>
+    <h1>Один квіз, п’ять стилів</h1>
+    <p class="lead">Концепти першого екрана квізу для медичного центру. Тема тут лише приклад: такий самий підхід працює для будь-якої ніші. Назву клієнта прибрано.</p>
+    <ul><li>Одне головне повідомлення й одна кнопка</li><li>Окремий макет для телефона, а не зменшена версія сайту</li><li>Тексти, кольори та ілюстрації під ваш бренд</li></ul>
+    <div class="cta"><a class="btn" href="https://t.me/YuriiDigital2026" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2.5L11 20l3.5-4.5L19 19z"/><path d="M9 13.5L21 4"/></svg>Обговорити квіз у Telegram</a></div>
+  </section>
+  <section class="st">
+    <div><h2><span>1</span>Фотореалістичний</h2><p>Світлий і спокійний. Для клінік, салонів та послуг, де довіряють конкретним людям.</p></div>
+    <div class="pair"><a class="d" href="photo-desktop.jpg" target="_blank" rel="noopener"><img src="photo-desktop.jpg" alt="Фотореалістичний стиль квізу, версія для комп’ютера" width="1800" height="1075"></a><a class="m" href="photo-mobile.jpg" target="_blank" rel="noopener"><img src="photo-mobile.jpg" alt="Фотореалістичний стиль квізу, версія для телефона" width="780" height="1688"></a></div>
+  </section>
+  <section class="st">
+    <div><h2><span>2</span>Кінематографічний</h2><p>Темне тло й одна сильна ілюстрація. Для технологічних послуг і преміальних пропозицій.</p></div>
+    <div class="pair"><a class="d" href="cinematic-medtech-desktop.jpg" target="_blank" rel="noopener"><img src="cinematic-medtech-desktop.jpg" alt="Кінематографічний стиль квізу, версія для комп’ютера" width="1800" height="1075" loading="lazy"></a><a class="m" href="cinematic-medtech-mobile.jpg" target="_blank" rel="noopener"><img src="cinematic-medtech-mobile.jpg" alt="Кінематографічний стиль квізу, версія для телефона" width="780" height="1688" loading="lazy"></a></div>
+  </section>
+  <section class="st">
+    <div><h2><span>3</span>Світлий футуризм</h2><p>Чисті кольори й багато повітря. Для сучасної медицини, косметології, здоров’я.</p></div>
+    <div class="pair"><a class="d" href="clinical-futurism-desktop.jpg" target="_blank" rel="noopener"><img src="clinical-futurism-desktop.jpg" alt="Світлий футуризм стиль квізу, версія для комп’ютера" width="1800" height="1075" loading="lazy"></a><a class="m" href="clinical-futurism-mobile.jpg" target="_blank" rel="noopener"><img src="clinical-futurism-mobile.jpg" alt="Світлий футуризм стиль квізу, версія для телефона" width="780" height="1688" loading="lazy"></a></div>
+  </section>
+  <section class="st">
+    <div><h2><span>4</span>Темний нуар</h2><p>Стримані зелені акценти на майже чорному. Для брендів, які хочуть вирізнятися.</p></div>
+    <div class="pair"><a class="d" href="biotech-noir-desktop.jpg" target="_blank" rel="noopener"><img src="biotech-noir-desktop.jpg" alt="Темний нуар стиль квізу, версія для комп’ютера" width="1800" height="1075" loading="lazy"></a><a class="m" href="biotech-noir-mobile.jpg" target="_blank" rel="noopener"><img src="biotech-noir-mobile.jpg" alt="Темний нуар стиль квізу, версія для телефона" width="780" height="1688" loading="lazy"></a></div>
+  </section>
+  <section class="st">
+    <div><h2><span>5</span>Технологічний</h2><p>Ілюстрація з потоками даних. Для сервісів зі штучним інтелектом та аналітикою.</p></div>
+    <div class="pair"><a class="d" href="diagnostic-intelligence-desktop.jpg" target="_blank" rel="noopener"><img src="diagnostic-intelligence-desktop.jpg" alt="Технологічний стиль квізу, версія для комп’ютера" width="1800" height="1075" loading="lazy"></a><a class="m" href="diagnostic-intelligence-mobile.jpg" target="_blank" rel="noopener"><img src="diagnostic-intelligence-mobile.jpg" alt="Технологічний стиль квізу, версія для телефона" width="780" height="1688" loading="lazy"></a></div>
+  </section>
+  <section class="steps">
+    <h2>Як почати</h2>
+    <ol><li><b>Обираєте стиль</b>Один із п’яти або суміш кількох.</li><li><b>Узгоджуємо задачу й бюджет</b>Запитання квізу, обсяг і терміни.</li><li><b>Показую перший екран</b>Після вашого «так» роблю квіз повністю.</li></ol>
+    <div ><a class="btn" href="https://t.me/YuriiDigital2026" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2.5L11 20l3.5-4.5L19 19z"/><path d="M9 13.5L21 4"/></svg>Обговорити квіз у Telegram</a></div>
+  </section>
+</main>
+</body>
+</html>
