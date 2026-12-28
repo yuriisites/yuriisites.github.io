@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Колесо подарунків для манікюру «Лак і лад» — концепт</title>
+<meta name="description" content="Гра для сторінки з Instagram: клієнтка крутить колесо, бачить подарунок і залишає контакт. Демо-концепт від Yurii Digital.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yurii Digital">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://yuriisites.github.io/cases/koleso-podarunkiv/">
+<meta property="og:title" content="Колесо подарунків для манікюру — концепт | Yurii Digital">
+<meta property="og:description" content="Гра для сторінки з Instagram: клієнтка крутить колесо, бачить подарунок і залишає контакт. Демо-концепт від Yurii Digital.">
+<meta property="og:image" content="https://yuriisites.github.io/assets/og/case-koleso-podarunkiv.jpg">
+<meta property="og:image:secure_url" content="https://yuriisites.github.io/assets/og/case-koleso-podarunkiv.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Колесо подарунків для манікюру «Лак і лад»: мобільна версія концепту">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Колесо подарунків для манікюру — концепт | Yurii Digital">
+<meta name="twitter:description" content="Гра для сторінки з Instagram: клієнтка крутить колесо, бачить подарунок і залишає контакт. Демо-концепт від Yurii Digital.">
+<meta name="twitter:image" content="https://yuriisites.github.io/assets/og/case-koleso-podarunkiv.jpg">
+<meta name="twitter:image:alt" content="Колесо подарунків для манікюру «Лак і лад»: мобільна версія концепту">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+.yd-bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;height:44px;padding:0 14px;background:#141414;color:#fff;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.yd-bar a{color:#fff;text-decoration:none;display:flex;align-items:center;height:44px}
+.yd-bar span{background:#fff1cc;color:#8a5a00;border-radius:99px;padding:4px 10px;font-size:12px;white-space:nowrap}
+</style>
+</head>
+<body style="margin:0">
+<div class="yd-bar"><a href="../../index.html#concepts">← Усі концепти</a><span>Демо · вигадана студія</span></div>
+<script>(function(){try{localStorage.removeItem("koleso_spun_demo-koleso-podarunkiv")}catch(e){}var f=window.fetch;window.fetch=function(u){return String(u).indexOf("demo.invalid")<0?f.apply(this,arguments):Promise.resolve(new Response('{"success":true}'))}})();</script>
+<script>
+(function(){
+  var vp = document.querySelector('meta[name="viewport"]');
+  if(!vp){
+    vp = document.createElement('meta');
+    vp.setAttribute('name','viewport');
+    document.head.appendChild(vp);
+  }
+  vp.setAttribute('content','width=device-width, initial-scale=1, maximum-scale=1');
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Archivo+Black&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#2B1E24;
+    --bg2:#3E2A33;
+    --card:#FFF8F1;
+    --chip:#FFFFFF;
+    --ink:#241B1E;
+    --rose:#C6567F;
+    --rose-deep:#8F3B5C;
+    --gold:#E3B04B;
+    --text-light:#F5E9DE;
+    --text-muted:#D8C4B8;
+  }
+  #koleso-root{box-sizing:border-box;}
+  #koleso-root *{box-sizing:border-box;}
+  html,body{overflow-x:hidden;}
+  #koleso-root{
+    margin:0;
+    width:100%;
+    max-width:100vw;
+    min-height:100vh;
+    color:var(--text-light);
+    font-family:'Manrope',sans-serif;
+    background:
+      radial-gradient(circle at 12% 6%, rgba(198,86,127,.4), transparent 55%),
+      radial-gradient(circle at 90% 14%, rgba(227,176,75,.22), transparent 50%),
+      radial-gradient(circle at 18% 95%, rgba(198,86,127,.28), transparent 45%),
+      linear-gradient(180deg, var(--bg1), var(--bg2));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 8px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(55px);
+    opacity:.5;
+    z-index:0;
+    pointer-events:none;
+  }
+  .blob1{width:260px;height:260px;background:var(--rose);top:-70px;left:-60px;animation:float1 14s ease-in-out infinite;}
+  .blob2{width:300px;height:300px;background:var(--gold);bottom:-100px;right:-80px;animation:float2 16s ease-in-out infinite;}
+  .blob3{width:160px;height:160px;background:var(--rose);top:42%;right:-40px;animation:float1 11s ease-in-out infinite reverse;opacity:.4;}
+  @keyframes float1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(20px,30px) scale(1.08);}}
+  @keyframes float2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-25px,-20px) scale(1.1);}}
+
+  #koleso-root .wrap{
+    max-width:380px;
+    width:100%;
+    text-align:center;
+    position:relative;
+    z-index:1;
+  }
+
+  #koleso-root .fade-up{
+    opacity:0;
+    transform:translateY(16px);
+    animation:fadeUp .7s ease forwards;
+  }
+  @keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+
+  #koleso-root .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:rgba(255,255,255,.08);
+    border:1.5px solid var(--gold);
+    backdrop-filter:blur(6px);
+    color:var(--text-light);
+    font-weight:800;
+    letter-spacing:1px;
+    font-size:12.5px;
+    padding:7px 18px;
+    border-radius:30px;
+    margin-bottom:10px;
+    box-shadow:0 4px 16px rgba(0,0,0,.25);
+  }
+  #koleso-root .badge .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--gold);
+    animation:pulseDot 1.8s ease-in-out infinite;
+  }
+  @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.4);}}
+
+  #koleso-root .address{
+    font-size:12.5px;
+    color:var(--text-muted);
+    font-weight:700;
+    letter-spacing:.3px;
+    margin:0 0 18px;
+  }
+
+  #koleso-root h1{
+    font-family:'Playfair Display',serif;
+    font-weight:800;
+    font-size:31px;
+    line-height:1.18;
+    margin:0 0 10px;
+    color:var(--text-light);
+  }
+  #koleso-root h1 em{
+    font-style:italic;
+    color:var(--gold);
+    font-weight:600;
+  }
+  #koleso-root p.sub{
+    color:var(--text-muted);
+    font-size:14.5px;
+    line-height:1.5;
+    margin:0 0 26px;
+  }
+
+  #koleso-root .card{
+    background:var(--card);
+    border:2.5px solid var(--ink);
+    border-radius:26px;
+    padding:22px 12px 18px;
+    box-shadow:0 22px 50px -18px rgba(0,0,0,.55);
+    max-width:100%;
+  }
+
+  #koleso-root .wheel-zone{
+    position:relative;
+    width:260px;
+    height:260px;
+    max-width:100%;
+    margin:4px auto 20px;
+  }
+  #koleso-root .glow-ring{
+    position:absolute;
+    inset:-12px;
+    border-radius:50%;
+    background:conic-gradient(from 0deg, var(--rose), var(--gold), #fff, var(--rose));
+    filter:blur(10px);
+    opacity:.6;
+    animation:spinGlow 6s linear infinite;
+    z-index:0;
+  }
+  @keyframes spinGlow{to{transform:rotate(360deg);}}
+
+  #koleso-root .pointer{
+    position:absolute;
+    top:-8px;
+    left:50%;
+    transform:translateX(-50%);
+    width:0;
+    height:0;
+    border-left:11px solid transparent;
+    border-right:11px solid transparent;
+    border-top:19px solid var(--ink);
+    z-index:6;
+    filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));
+  }
+  #koleso-root #wheel{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    position:relative;
+    overflow:hidden;
+    border:7px solid var(--ink);
+    box-shadow:0 0 0 4px var(--gold), 0 18px 40px -12px rgba(0,0,0,.55);
+    transition:transform 4.2s cubic-bezier(.14,.65,.1,1);
+    z-index:2;
+  }
+  #koleso-root .wheel-divider{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:3px;
+    height:123px;
+    background:var(--ink);
+    transform-origin:50% 100%;
+    margin:-123px 0 0 -1.5px;
+    z-index:3;
+    opacity:.9;
+  }
+  #koleso-root .seg-label{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:0;
+    height:0;
+    z-index:4;
+  }
+  #koleso-root .seg-label span{
+    position:absolute;
+    left:0;
+    top:-97px;
+    transform:translateX(-50%);
+    display:block;
+    width:70px;
+    font-family:'Archivo Black',sans-serif;
+    font-size:9px;
+    letter-spacing:.3px;
+    line-height:1.2;
+    text-align:center;
+    white-space:pre-line;
+    text-transform:uppercase;
+  }
+  #koleso-root #hub{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:48px;
+    height:48px;
+    margin:-24px 0 0 -24px;
+    background:var(--card);
+    border-radius:50%;
+    border:3px solid var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:7;
+    font-size:17px;
+    box-shadow:0 6px 16px rgba(0,0,0,.35);
+  }
+
+  #koleso-root button{
+    font-family:'Manrope',sans-serif;
+    cursor:pointer;
+  }
+  #koleso-root #spinBtn{
+    background:linear-gradient(135deg, var(--rose), var(--rose-deep));
+    color:#fff;
+    border:3px solid var(--ink);
+    font-weight:800;
+    font-size:16px;
+    padding:14px 40px;
+    border-radius:30px;
+    box-shadow:0 10px 24px -6px rgba(0,0,0,.4);
+    transition:transform .15s ease, box-shadow .15s ease;
+    animation:pulseBtn 2.4s ease-in-out infinite;
+  }
+  #koleso-root #spinBtn:hover:not(:disabled){transform:translateY(-2px) scale(1.03);}
+  #koleso-root #spinBtn:active:not(:disabled){transform:translateY(0) scale(.98);}
+  #koleso-root #spinBtn:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+    animation:none;
+  }
+  @keyframes pulseBtn{
+    0%,100%{box-shadow:0 10px 24px -6px rgba(0,0,0,.4);}
+    50%{box-shadow:0 10px 30px 0px rgba(198,86,127,.55);}
+  }
+
+  #koleso-root .prizes-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+    margin-top:24px;
+    text-align:left;
+  }
+  #koleso-root .prize-chip{
+    background:var(--chip);
+    border:2px solid var(--ink);
+    border-radius:14px;
+    padding:9px 12px;
+    font-size:12px;
+    font-weight:700;
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    gap:7px;
+  }
+  #koleso-root .prize-chip .ic{font-size:14px;}
+
+  #koleso-root .fineprint{
+    font-size:12px;
+    color:var(--text-muted);
+    margin-top:20px;
+    line-height:1.5;
+  }
+
+  #koleso-root .overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(20,12,15,.65);
+    backdrop-filter:blur(3px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    z-index:9999;
+  }
+  #koleso-root .overlay.show{display:flex;}
+  #koleso-root .modal{
+    background:var(--card);
+    border:2.5px solid var(--ink);
+    border-radius:24px;
+    padding:30px 26px;
+    max-width:340px;
+    width:100%;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.6);
+    animation:popIn .35s cubic-bezier(.2,.8,.2,1.2);
+  }
+  @keyframes popIn{from{opacity:0;transform:scale(.85);}to{opacity:1;transform:scale(1);}}
+  #koleso-root .modal h2{
+    font-family:'Playfair Display',serif;
+    margin:0 0 6px;
+    font-size:23px;
+    font-weight:800;
+    color:var(--ink);
+  }
+  #koleso-root .modal .prize-name{
+    color:var(--rose-deep);
+    font-weight:800;
+    font-size:19px;
+    margin:8px 0 20px;
+    font-family:'Playfair Display',serif;
+  }
+  #koleso-root .field{
+    text-align:left;
+    margin-bottom:12px;
+  }
+  #koleso-root .field label{
+    display:block;
+    font-size:12px;
+    color:#8a7c72;
+    margin-bottom:5px;
+    font-weight:700;
+  }
+  #koleso-root .field input{
+    width:100%;
+    padding:12px 14px;
+    border-radius:12px;
+    border:2px solid var(--ink);
+    background:#fff;
+    color:var(--ink);
+    font-size:15px;
+    font-family:'Manrope',sans-serif;
+  }
+  #koleso-root .field input:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 3px rgba(198,86,127,.25);}
+  #koleso-root #claimBtn{
+    width:100%;
+    background:linear-gradient(135deg, var(--rose), var(--rose-deep));
+    color:#fff;
+    border:3px solid var(--ink);
+    font-weight:800;
+    font-size:15px;
+    padding:14px;
+    border-radius:12px;
+    margin-top:6px;
+    box-shadow:0 10px 22px -6px rgba(0,0,0,.4);
+  }
+  #koleso-root #claimBtn:disabled{opacity:.5;cursor:not-allowed;}
+  #koleso-root .msg{
+    font-size:13px;
+    margin-top:10px;
+    min-height:16px;
+  }
+  #koleso-root .msg.error{color:#c65b5b;}
+  #koleso-root .gdpr{margin:4px 0 14px;text-align:left;font-size:12.5px;line-height:1.45;color:#6b5f57}
+  #koleso-root .gdpr details{background:rgba(0,0,0,.035);border-radius:10px;padding:8px 10px;margin-bottom:10px}
+  #koleso-root .gdpr summary{cursor:pointer;font-weight:700;color:var(--ink)}
+  #koleso-root .gdpr details p{margin:8px 0 2px}
+  #koleso-root .gdpr a{color:var(--rose-deep);text-decoration:underline}
+  #koleso-root .gdpr .chk{display:flex;gap:9px;align-items:flex-start;margin:8px 0;font-size:13.5px;color:var(--ink);cursor:pointer}
+  #koleso-root .gdpr .chk input{flex:0 0 20px;width:20px;height:20px;margin:0;accent-color:var(--rose-deep)}
+  #koleso-root .msg.success{color:#3f9e5c;}
+  #koleso-root .wa-btn{
+    display:block;
+    width:100%;
+    background:linear-gradient(135deg, #2BB656, #168A3C);
+    color:#fff;
+    text-decoration:none;
+    text-align:center;
+    border:3px solid var(--ink);
+    font-weight:800;
+    font-size:15px;
+    padding:14px;
+    border-radius:12px;
+    box-shadow:0 10px 22px -6px rgba(0,0,0,.4);
+  }
+  #koleso-root .success-screen{display:none;}
+  #koleso-root .success-screen.show{display:block;}
+  #koleso-root .form-screen.hide{display:none;}
+
+  #koleso-root .confetti-piece{
+    position:absolute;
+    top:-10px;
+    width:8px;
+    height:14px;
+    border-radius:2px;
+    opacity:.95;
+    animation:confettiFall 2.6s ease-in forwards;
+    z-index:2;
+  }
+  @keyframes confettiFall{
+    to{transform:translateY(420px) rotate(540deg);opacity:0;}
+  }
+</style>
+
+<div id="koleso-root">
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<div class="wrap">
+  <span class="badge fade-up">📍 ДНІПРО</span>
+  <div class="address fade-up">вул. Демонстраційна, 12</div>
+  <h1 class="fade-up">Колесо подарунків<br><em>одна спроба</em></h1>
+  <p class="sub fade-up">Від знижки до безкоштовного манікюру</p>
+
+  <div class="card fade-up">
+    <div class="wheel-zone">
+      <div class="glow-ring"></div>
+      <div class="pointer"></div>
+      <div id="wheel"></div>
+      <div id="hub">✨</div>
+    </div>
+
+    <button id="spinBtn">Крутити колесо</button>
+
+    <div class="prizes-grid" id="prizesGrid"></div>
+  </div>
+
+  <p class="fineprint fade-up">Безкоштовна рекламна акція · 18+ · <a href="#" data-pr="usl">Умови акції</a> · <a href="#" data-pr="pol">Конфіденційність</a><br>Один номер телефону — одна спроба. Акція для нових клієнтів.<br>Подарунок діє 1 місяць, не поєднується з іншими акціями й не обмінюється на гроші. Запис заздалегідь через WhatsApp.</p>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modalBox">
+
+    <div class="form-screen" id="formScreen">
+      <h2>Вітаємо!</h2>
+      <div class="prize-name" id="prizeNameEl"></div>
+      <div class="field">
+        <label>Ім’я</label>
+        <input type="text" id="nameInput" placeholder="Як вас звати?">
+      </div>
+      <div class="field">
+        <label>Номер телефону</label>
+        <input type="tel" id="phoneInput" placeholder="+380 00 000 00 00">
+      </div>
+
+      <button id="claimBtn">Забрати подарунок</button>
+      <p class="pr-consent">Демо: дані не надсилаються. На робочому сайті: натискаючи кнопку, Ви погоджуєтеся на обробку імені й телефону організатором акції — лише для зв’язку щодо подарунка. <a href="#" data-pr="pol">Політика конфіденційності</a></p>
+      <div class="msg" id="formMsg"></div>
+    </div>
+
+    <div class="success-screen" id="successScreen">
+      <h2>Ваш подарунок:</h2>
+      <div class="prize-name" id="successPrizeName"></div>
+      <p style="color:#6b5f57;font-size:14px;line-height:1.5;margin:0 0 16px;">Це демо: ваші дані нікуди не надіслано. На робочому сайті тут відкриється WhatsApp бізнесу з готовим повідомленням про подарунок.</p>
+      <a id="waBtn" class="wa-btn" href="#" target="_blank" rel="noopener">Хочу таку гру для бізнесу</a>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  #koleso-root .pr-consent{font-size:11.5px;line-height:1.4;color:#6b5f57;margin:10px 0 0;text-align:center}
+  #koleso-root .pr-consent a,#koleso-root .fineprint a{color:inherit;text-decoration:underline}
+  #koleso-root .pr-ov{position:fixed;inset:0;z-index:10001;background:rgba(20,12,15,.65);display:none;align-items:center;justify-content:center;padding:16px}
+  #koleso-root .pr-ov.show{display:flex}
+  #koleso-root .pr-box{background:#fff;color:#241B1E;border-radius:18px;max-width:380px;width:100%;max-height:82vh;overflow:auto;padding:22px 20px 18px;position:relative;text-align:left;font-size:13.5px;line-height:1.5}
+  #koleso-root .pr-box h3{margin:0 28px 10px 0;font-size:17px}
+  #koleso-root .pr-box ol{margin:0;padding-left:20px}
+  #koleso-root .pr-box li,#koleso-root .pr-box p{margin:0 0 8px}
+  #koleso-root .pr-x{position:absolute;top:8px;right:10px;width:34px;height:34px;border:0;background:none;font-size:26px;line-height:1;color:#241B1E;cursor:pointer;padding:0}
+</style>
+<div class="pr-ov" id="pr-usl"><div class="pr-box"><button class="pr-x" type="button" aria-label="Закрити">×</button><h3>Умови акції</h3><ol><li><b>Організатор:</b> Лак і лад — Дніпро, вул. Демонстраційна, 12, WhatsApp +380000000000.</li><li>Це безкоштовна рекламна акція організатора. Участь нічого не коштує, купувати нічого не потрібно. Акція не є лотереєю чи азартною грою.</li><li>Участь можуть брати особи від 18 років. Один номер телефону — одна спроба.</li><li>Подарунок — знижка, сертифікат або послуга в організатора; його видно на екрані після обертання колеса. Подарунок не обмінюється на гроші й діє 1 місяць з моменту отримання.</li><li>Щоб отримати подарунок, напишіть організатору у WhatsApp і запишіться на послугу. Умови організатора: Один номер телефону — одна спроба. Акція для нових клієнтів. Подарунок діє 1 місяць, не поєднується з іншими акціями й не обмінюється на гроші. Запис заздалегідь через WhatsApp.</li><li>Акція не спонсорується, не підтримується й не проводиться Instagram чи Meta та жодним чином із ними не пов’язана.</li></ol></div></div>
+<div class="pr-ov" id="pr-pol"><div class="pr-box"><button class="pr-x" type="button" aria-label="Закрити">×</button><h3>Політика конфіденційності</h3><p><b>Хто збирає дані:</b> Лак і лад, Дніпро, вул. Демонстраційна, 12.</p><p><b>Які дані:</b> ім’я, номер телефону та отриманий подарунок.</p><p><b>Навіщо:</b> щоб зв’язатися з Вами й видати подарунок.</p><p><b>Кому передаються:</b> дані не продаються й не передаються третім особам для їхніх цілей. Заявки зберігаються в Google Таблицях, зв’язок — через WhatsApp.</p><p><b>Скільки зберігаються:</b> строк акції та ще 1 місяць, потім видаляються.</p><p><b>Як видалити або виправити:</b> напишіть організатору у WhatsApp +380000000000.</p><p>Натискаючи «Забрати подарунок», Ви погоджуєтеся на обробку цих даних.</p></div></div>
+<script>(function(){var r=document.getElementById('koleso-root');if(!r)return;
+r.addEventListener('click',function(e){var a=e.target.closest('[data-pr]');if(a){e.preventDefault();var o=document.getElementById('pr-'+a.getAttribute('data-pr'));if(o)o.classList.add('show');return}
+var ov=e.target.closest('.pr-ov');if(ov&&(e.target===ov||e.target.closest('.pr-x')))ov.classList.remove('show');});})();</script>
+</div>
+
+<script>
+(function(){
+/* ===================== НАСТРОЙКИ ===================== */
+const WA_BASE = "https://wa.me/380000000000?text=";
+const WA_TEXT = "Вітаю! Хочу отримати подарунок";
+const BACKEND_URL = "https://demo.invalid/exec";
+const WA_REDIRECT = false; // true = сразу после заявки открываем WhatsApp
+const CLIENT_ID = "";    // не используется: у каждого клиента своя таблица и свой скрипт
+
+const PRIZES = [
+  { name: "Знижка 50 грн на будь-яку послугу", shortLabel: "ЗНИЖКА\n50 ГРН", weight: 32, icon: "🏷️" },
+  { name: "Сертифікат 100 грн", shortLabel: "СЕРТИФІКАТ\n100 ГРН", weight: 30, icon: "💳" },
+  { name: "Знижка 10% на будь-яку послугу", shortLabel: "ЗНИЖКА\n10%", weight: 10, icon: "✂️" },
+  { name: "Дизайн 2 нігтів у подарунок", shortLabel: "ДИЗАЙН\nУ ДАРУНОК", weight: 10, icon: "💅" },
+  { name: "Зняття покриття у подарунок", shortLabel: "ЗНЯТТЯ\nУ ДАРУНОК", weight: 8, icon: "✨" },
+  { name: "Догляд для рук у подарунок", shortLabel: "ДОГЛЯД\nУ ДАРУНОК", weight: 7, icon: "🌸" },
+  { name: "Сертифікат 300 грн", shortLabel: "СЕРТИФІКАТ\n300 ГРН", weight: 2.5, icon: "💎" },
+  { name: "Манікюр з покриттям безкоштовно (650 грн)", shortLabel: "МАНІКЮР\nУ ДАРУНОК", weight: 0.5, icon: "👑" }
+];
+/* ======================================================= */
+
+const wheel = document.getElementById('wheel');
+const spinBtn = document.getElementById('spinBtn');
+const overlay = document.getElementById('overlay');
+const modalBox = document.getElementById('modalBox');
+const prizeNameEl = document.getElementById('prizeNameEl');
+const formScreen = document.getElementById('formScreen');
+const successScreen = document.getElementById('successScreen');
+const successPrizeName = document.getElementById('successPrizeName');
+const nameInput = document.getElementById('nameInput');
+const phoneInput = document.getElementById('phoneInput');
+const claimBtn = document.getElementById('claimBtn');
+const formMsg = document.getElementById('formMsg');
+const prizesGrid = document.getElementById('prizesGrid');
+
+const SEG = 360 / PRIZES.length;
+const COLOR_A = '#C6567F';
+const COLOR_B = '#FFF9F2';
+const COLOR_C = '#E3B04B';
+const ODD_LAST = PRIZES.length % 2 === 1 ? PRIZES.length - 1 : -1;
+
+let currentPrize = null;
+let currentPrizeHtml = null;
+
+PRIZES.forEach(p => {
+  const chip = document.createElement('div');
+  chip.className = 'prize-chip';
+  chip.innerHTML = `<span class="ic">${p.icon}</span><span>${p.display || p.name}</span>`;
+  prizesGrid.appendChild(chip);
+});
+
+function buildWheelBackground(){
+  let stops = [];
+  PRIZES.forEach((p, i) => {
+    const from = (i * SEG).toFixed(3);
+    const to = ((i + 1) * SEG).toFixed(3);
+    const color = i === ODD_LAST ? COLOR_C : (i % 2 === 0 ? COLOR_A : COLOR_B);
+    stops.push(`${color} ${from}deg ${to}deg`);
+  });
+  wheel.style.background = `conic-gradient(from 0deg, ${stops.join(',')})`;
+}
+buildWheelBackground();
+
+function buildDividers(){
+  PRIZES.forEach((p, i) => {
+    const div = document.createElement('div');
+    div.className = 'wheel-divider';
+    div.style.transform = `rotate(${i * SEG}deg)`;
+    wheel.appendChild(div);
+  });
+}
+buildDividers();
+
+function buildLabels(){
+  PRIZES.forEach((p, i) => {
+    const center = i * SEG + SEG / 2;
+    const wrap = document.createElement('div');
+    wrap.className = 'seg-label';
+    wrap.style.transform = `rotate(${center}deg)`;
+    const span = document.createElement('span');
+    span.textContent = p.shortLabel;
+    const onDark = (i % 2 === 0) || i === ODD_LAST;
+    span.style.color = onDark ? '#ffffff' : '#241B1E';
+    span.style.textShadow = onDark ? '0 1px 2px rgba(0,0,0,.45)' : 'none';
+    wrap.appendChild(span);
+    wheel.appendChild(wrap);
+  });
+}
+buildLabels();
+
+function pickWeightedIndex(){
+  const total = PRIZES.reduce((s, p) => s + p.weight, 0);
+  let r = Math.random() * total;
+  for (let i = 0; i < PRIZES.length; i++){
+    if (r < PRIZES[i].weight) return i;
+    r -= PRIZES[i].weight;
+  }
+  return PRIZES.length - 1;
+}
+
+function hasAlreadySpun(){
+  return localStorage.getItem('koleso_spun_demo-koleso-podarunkiv') === '1';
+}
+function markSpun(){
+  localStorage.setItem('koleso_spun_demo-koleso-podarunkiv', '1');
+}
+
+function initState(){
+  if (hasAlreadySpun()){
+    spinBtn.disabled = true;
+    spinBtn.textContent = 'Ви вже брали участь';
+  }
+}
+initState();
+
+let rotationAccum = 0;
+
+spinBtn.addEventListener('click', () => {
+  if (hasAlreadySpun()) return;
+  spinBtn.disabled = true;
+
+  const idx = pickWeightedIndex();
+  currentPrize = PRIZES[idx].name;
+  currentPrizeHtml = PRIZES[idx].display || currentPrize;
+
+  const center = idx * SEG + SEG / 2;
+  const maxOffset = (SEG / 2) * 0.55;
+  const randomOffset = (Math.random() - 0.5) * 2 * maxOffset;
+  const extraSpins = 5 * 360;
+
+  rotationAccum += extraSpins + (360 - (center + randomOffset));
+  wheel.style.transform = `rotate(${rotationAccum}deg)`;
+
+  setTimeout(() => {
+    markSpun();
+    prizeNameEl.innerHTML = currentPrizeHtml;
+    overlay.classList.add('show');
+    launchConfetti();
+  }, 4300);
+});
+
+function launchConfetti(){
+  const colors = ['#C6567F', '#E3B04B', '#ffffff', '#8F3B5C'];
+  for (let i = 0; i < 28; i++){
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = (Math.random() * 100) + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = (Math.random() * 0.4) + 's';
+    piece.style.transform = `rotate(${Math.random()*360}deg)`;
+    modalBox.appendChild(piece);
+    setTimeout(() => piece.remove(), 3200);
+  }
+}
+
+function normalizePhone(v){
+  return v.replace(/[^\d+]/g, '');
+}
+
+claimBtn.addEventListener('click', async () => {
+  const name = nameInput.value.trim();
+  const phoneRaw = phoneInput.value.trim();
+  const phone = normalizePhone(phoneRaw);
+  formMsg.className = 'msg';
+  formMsg.textContent = '';
+
+  if (!name){
+    formMsg.className = 'msg error';
+    formMsg.textContent = 'Вкажіть ім’я';
+    return;
+  }
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length < 10){
+    formMsg.className = 'msg error';
+    formMsg.textContent = 'Перевірте номер телефону';
+    return;
+  }
+  const consentBox = document.getElementById('consentBox');
+  const mktBox = document.getElementById('mktBox');
+  if (consentBox && !consentBox.checked){
+    formMsg.className = 'msg error';
+    formMsg.textContent = 'Позначте згоду з Політикою конфіденційності';
+    return;
+  }
+
+  claimBtn.disabled = true;
+  formMsg.textContent = 'Надсилаємо...';
+
+  const showPrize = () => {
+    formScreen.style.display = 'none';
+    successPrizeName.innerHTML = currentPrizeHtml;
+    const waUrl = WA_BASE + encodeURIComponent(WA_TEXT + ': ' + currentPrize);
+    document.getElementById('waBtn').href = waUrl;
+    successScreen.classList.add('show');
+    // кнопка остаётся на экране как запасной вариант, если переход не сработал
+    if (WA_REDIRECT) setTimeout(() => { window.location.href = waUrl; }, 1200);
+  };
+  const body = JSON.stringify({
+    action: 'claim',
+    client_id: CLIENT_ID || undefined,
+    rid: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), // один id на все повторы
+    name: name,
+    phone: phone,
+    prize: currentPrize,
+    consent: consentBox ? true : undefined,
+    marketing: consentBox ? !!(mktBox && mktBox.checked) : undefined
+  });
+
+  // 3 попытки; нет ответа — всё равно показываем приз и открываем WhatsApp (клиент не теряется)
+  let data = null;
+  for (let attempt = 1; attempt <= 3; attempt++){
+    try{
+      const ctrl = window.AbortController ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
+      const res = await fetch(BACKEND_URL, { method: 'POST', body: body, signal: ctrl ? ctrl.signal : undefined });
+      if (timer) clearTimeout(timer);
+      data = await res.json();
+      // повтор после обрыва: первая попытка, скорее всего, уже записалась
+      if (attempt > 1 && data && data.reason === 'duplicate') data = { success: true };
+      if (data && (data.success || data.reason === 'duplicate' || data.reason === 'bad_phone')) break;
+    } catch(err){ data = null; }
+    if (attempt < 3){
+      formMsg.textContent = 'Надсилаємо... (ще спроба)';
+      await new Promise(r => setTimeout(r, attempt * 1500));
+    }
+  }
+
+  if (data && data.reason === 'duplicate'){
+    formMsg.className = 'msg error';
+    formMsg.textContent = 'Цей номер уже брав участь в акції';
+    claimBtn.disabled = false;
+  } else if (data && data.reason === 'bad_phone'){
+    formMsg.className = 'msg error';
+    formMsg.textContent = 'Перевірте номер телефону';
+    claimBtn.disabled = false;
+  } else {
+    showPrize();
+  }
+});
+})();
+</script>
+
+<style>#k3Hero,#shHero{height:calc(100vh - 44px)!important;height:calc(100svh - 44px)!important}</style>
+<script>(function(){var w=document.getElementById('waBtn');if(w)w.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();window.open('https://t.me/YuriiDigital2026','_blank','noopener')},true)})();</script>
+</body>
+</html>
