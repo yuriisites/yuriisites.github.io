@@ -39,13 +39,12 @@ header{width:100%;display:flex;justify-content:space-between;align-items:center;
 header .lnk{text-decoration:none;color:#141414}
 /* hero */
 .top{min-height:100svh;display:flex;flex-direction:column}
-.hero{flex:1;display:flex;flex-direction:column;min-height:0;padding-bottom:22px}
+.hero{width:100%;flex:1;display:flex;flex-direction:column;min-height:0;padding-bottom:22px}
 .hero h1{margin-top:12px}.hero p{color:#55555b;margin-top:16px;max-width:42ch}
 .pic{flex:1 1 0;min-height:110px;margin:6px 0 10px;background:url(/assets/partners/puzzle.webp) center/contain no-repeat}
 .act{display:flex;flex-direction:column;gap:4px}.act .lnk{justify-content:center}
-@media(min-width:860px){.top{min-height:min(100svh,780px)}.hero{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:32px}.hero .t{grid-row:2;grid-column:1}.act{grid-row:3;grid-column:1;flex-direction:row;gap:26px;margin-top:28px}.pic{grid-row:1/5;grid-column:2;min-height:0;aspect-ratio:886/712;align-self:center;margin:0}.hero p{font-size:19px}}
-section{padding:52px 0}@media(min-width:860px){section{padding:76px 0}}
-section+section{border-top:1px solid #dedbd4}
+@media(min-width:860px){.top{min-height:0}.hero{padding-top:22px;padding-bottom:26px;display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:32px}.hero .t{grid-row:2;grid-column:1}.act{grid-row:3;grid-column:1;flex-direction:row;gap:26px;margin-top:28px}.pic{grid-row:1/5;grid-column:2;min-height:0;aspect-ratio:886/712;align-self:center;margin:0}.hero p{font-size:19px}}
+section{padding:24px 0}@media(min-width:860px){section{padding:30px 0}}section:has(+.end){padding-bottom:56px}.end{padding:52px 0}
 /* who does what */
 .duo{display:grid;gap:26px;margin-top:28px}.duo ul,.plain{list-style:none;margin:12px 0 0;padding:0}.duo li,.plain li{padding:12px 0;border-top:1px solid #d9d6cf}
 .duo .me h3{color:#2b4bff}@media(min-width:760px){.duo{grid-template-columns:1fr 1fr;gap:56px}}
