@@ -63,7 +63,7 @@ details{border-top:1px solid #eeede8;padding-top:6px}summary{cursor:pointer;font
 </section>
 <section class="out" aria-live="polite"><h2 id="t"></h2><div class="big" id="r"></div><p class="say" id="s"></p>
 <dl class="rows"><div><dt>Прийдуть за подарунком</dt><dd id="o1"></dd></div><div><dt>З них завдяки акції</dt><dd id="o2"></dd></div><div><dt>Дохід від них після собівартості</dt><dd id="o3"></dd></div><div><dt>Подарунки</dt><dd id="o4"></dd></div><div><dt>Запуск акції</dt><dd id="o5"></dd></div></dl>
-<button class="btn" id="cp" type="button">Скопіювати картинку</button><button class="btn alt" id="dl" type="button">Завантажити картинку</button><p class="hint" id="hp" role="status">Вставте її в месенджер або лист. На картинці лише цифри, без посилань і контактів.</p></section>
+<button class="btn" id="cp" type="button">Скопіювати розрахунок</button><button class="btn alt" id="dl" type="button">Завантажити розрахунок</button><p class="hint" id="hp" role="status">Вставте його в месенджер або лист. Там лише цифри, без посилань і контактів.</p></section>
 </div>
 <p class="note">Стартові цифри умовні, замініть їх своїми. Це прогноз, а не гарантія: скільки людей зіграє і прийде, залежить від вашої аудиторії. Повторні візити не враховано.</p>
 <section class="box cta own"><h2>Хочете таку акцію для свого бізнесу чи клієнта?</h2><p>Роблю гру з подарунками під ключ: ваш стиль, ваші подарунки й таблиця заявок.</p><a class="btn" href="https://t.me/YuriiDigital2026">Написати в Telegram</a><a class="l" href="/cases/snizhna-kulya/">Спочатку зіграти самому</a></section>
@@ -106,8 +106,8 @@ ft(400,27);for(const l of lines("Це прогноз, а не гарантія. 
 c.width=W;c.height=paint(false);k.fillStyle="#f6f5f1";k.fillRect(0,0,W,c.height);paint(true);return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error("png")),"image/png"))}
 const H0=$("hp").textContent;let tm;function tell(t){$("hp").textContent=t;clearTimeout(tm);tm=setTimeout(()=>$("hp").textContent=H0,6000)}
 async function save(){const u=URL.createObjectURL(await pic()),a=document.createElement("a");a.href=u;a.download="rozrahunok-akcii.png";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9000)}
-$("cp").onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({"image/png":pic()})]);tell("Картинку скопійовано. Відкрийте чат або лист і вставте її.")}catch(e){try{await save();tell("Цей браузер не дозволяє копіювати картинки, тому файл завантажено.")}catch(e){tell("Не вдалося створити картинку. Зробіть, будь ласка, знімок екрана.")}}};
-$("dl").onclick=async()=>{try{await save();tell("Картинку завантажено.")}catch(e){tell("Не вдалося створити картинку. Зробіть, будь ласка, знімок екрана.")}};
+$("cp").onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({"image/png":pic()})]);tell("Розрахунок скопійовано. Відкрийте чат або лист і вставте його.")}catch(e){try{await save();tell("Цей браузер не дозволяє копіювати, тому розрахунок завантажено файлом.")}catch(e){tell("Не вдалося зберегти розрахунок. Зробіть, будь ласка, знімок екрана.")}}};
+$("dl").onclick=async()=>{try{await save();tell("Розрахунок завантажено.")}catch(e){tell("Не вдалося зберегти розрахунок. Зробіть, будь ласка, знімок екрана.")}};
 function start(){const q=new URLSearchParams(location.hash.slice(1));document.body.classList.toggle("client",q.get("k")=="1");if(F.every(f=>q.has(f[0])&&isFinite(q.get(f[0]))))put(F.map(f=>+q.get(f[0])));else{chip("Манікюр");put(N["Манікюр"])}}
 onhashchange=start;start();
 </script>
