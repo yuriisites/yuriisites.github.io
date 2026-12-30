@@ -24,52 +24,60 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+:root{--bg:#f6f5f2;--ink:#141414;--blue:#2b4bff;--soft:#47474d;--rule:#d3d0c9;
+--h1:clamp(29px,9.15vw,64px);--h2:clamp(28px,2.2vw + 19px,42px);--h3:clamp(19px,.5vw + 17px,23px);--body:clamp(16px,.2vw + 15.2px,17.5px);--aux:15px;
+--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:56px;--gap:clamp(24px,4.4vw,56px)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:#f6f4f1;color:#141414;font:400 17px/1.5 Onest,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--body)/1.55 Onest,system-ui,sans-serif}
 .w{max-width:1120px;margin:0 auto;padding:0 18px}
 h1,h2,h3{font-weight:800;letter-spacing:-.025em;text-wrap:balance;margin:0}
-h1{font-size:clamp(28px,9.15vw,62px);line-height:1.04}h1 em{font-style:normal;color:#2b4bff}
-h2{font-size:clamp(29px,5vw,44px);line-height:1.1}h3{font-size:21px;line-height:1.25;letter-spacing:-.015em}
-p{margin:0;text-wrap:pretty}.sub{color:#55555b;max-width:60ch;margin-top:14px}
-a{color:#1f3be0}:focus-visible{outline:3px solid #2b4bff88;outline-offset:3px;border-radius:6px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 26px;border-radius:13px;background:#2b4bff;color:#fff;font-weight:700;text-decoration:none;border:0;font-family:inherit;font-size:17px;cursor:pointer}.btn:hover{background:#1f3be0}
+h1{font-size:var(--h1);line-height:1.05}h1 em{font-style:normal;color:var(--blue)}
+h2{font-size:var(--h2);line-height:1.1}h3{font-size:var(--h3);line-height:1.25;font-weight:700;letter-spacing:-.015em}
+p{margin:0;text-wrap:pretty}.sub{color:var(--soft);max-width:62ch;margin-top:12px}
+a{color:var(--blue);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 28px;border-radius:12px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;font:700 16px/1.2 Onest,system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer}.btn:hover{background:#1f3be0;border-color:#1f3be0}
+.btn.alt{background:none;border-color:var(--ink);color:var(--ink)}.btn.alt:hover{background:var(--ink);color:#fff}
 .lnk{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-header{width:100%;display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:8px}
-.brand{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:700;min-height:44px}.brand img{border-radius:7px}
-header .lnk{text-decoration:none;color:#141414}
-/* hero */
+header{width:100%;display:flex;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:8px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:800;letter-spacing:-.01em;min-height:44px}.brand img{border-radius:7px}
+header .lnk{text-decoration:none;color:var(--ink)}
 .top{min-height:100svh;display:flex;flex-direction:column}
-.hero{width:100%;flex:1;display:flex;flex-direction:column;min-height:0;padding-bottom:22px}
-.hero h1{margin-top:12px}.hero p{color:#55555b;margin-top:16px;max-width:42ch}
-.pic{flex:1 1 0;min-height:110px;margin:6px 0 10px;background:url(/assets/partners/puzzle.webp) center/contain no-repeat}
-.act{display:flex;flex-direction:column;gap:4px}.act .lnk{justify-content:center}
-@media(min-width:860px){.top{min-height:0}.hero{padding-top:22px;padding-bottom:26px;display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:32px}.hero .t{grid-row:2;grid-column:1}.act{grid-row:3;grid-column:1;flex-direction:row;gap:26px;margin-top:28px}.pic{grid-row:1/5;grid-column:2;min-height:0;aspect-ratio:886/712;align-self:center;margin:0}.hero p{font-size:19px}}
-section{padding:24px 0}@media(min-width:860px){section{padding:30px 0}}section:has(+.end){padding-bottom:56px}.end{padding:52px 0}
-/* who does what */
-.duo{display:grid;gap:26px;margin-top:28px}.duo ul,.plain{list-style:none;margin:12px 0 0;padding:0}.duo li,.plain li{padding:12px 0;border-top:1px solid #d9d6cf}
-.duo .me h3{color:#2b4bff}@media(min-width:760px){.duo{grid-template-columns:1fr 1fr;gap:56px}}
-/* demo */
-.demo{display:grid;gap:30px;margin-top:28px}.vid{max-width:300px;width:100%;margin:0 auto;text-align:center}.vid img{cursor:pointer}.pl{background:none;border:0;padding:0 8px;margin-top:8px;font:600 17px Onest,system-ui,sans-serif;color:#1f3be0;text-decoration:underline;cursor:pointer}.demo video,.vid img{display:block;width:100%;height:auto;max-width:300px;aspect-ratio:9/16;border-radius:20px;background:#e9e6df;margin:0 auto}
-@media(min-width:860px){.demo{grid-template-columns:300px 1fr;gap:64px;align-items:center}}
-ol.st{margin:0;padding:0;list-style:none;counter-reset:s}ol.st li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;padding:13px 0;border-top:1px solid #d9d6cf}ol.st li:before{content:counter(s);font-weight:800;color:#2b4bff}ol.st b{display:block}ol.st span{color:#55555b}
-.more{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:14px}
-/* calendar */
-.cal{margin:26px 0 0}.cal div{display:grid;gap:2px;padding:14px 0;border-top:1px solid #d9d6cf}.cal dt{color:#55555b}.cal dd{margin:0;font-weight:700;font-size:19px;line-height:1.3}.cal .r dd,.cal .r a{color:#1f3be0}
-@media(min-width:760px){.cal div{grid-template-columns:260px 1fr;align-items:baseline}}
-.note{color:#66666c;font-size:15px;margin-top:16px;max-width:68ch}
-/* money */
-.eco{display:grid;gap:28px;margin-top:28px}.sum{background:#141414;color:#fff;border-radius:20px;padding:24px 22px}.sum div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #ffffff2e}.sum div:last-of-type{border:0;font-weight:700;font-size:20px}.sum span:last-child{white-space:nowrap}
-@media(min-width:860px){.eco{grid-template-columns:1fr 1fr;gap:64px;align-items:center}.sum{padding:30px}}
-/* formats */
-.fm{display:grid;gap:0;margin-top:26px}.fm article{padding:18px 0;border-top:1px solid #d9d6cf}.fm p{color:#55555b;margin-top:6px}.fm i{font-style:normal;color:#2b4bff;font-weight:700;font-size:15px;display:block;margin-bottom:2px}
-@media(min-width:860px){.fm{grid-template-columns:repeat(3,1fr);gap:0 40px}.pr{display:grid;grid-template-columns:repeat(5,1fr);gap:0 24px}.pr li{display:block!important}}
-.pr{margin-top:14px!important}h3.h{margin-top:40px}
-/* contact */
-.end{background:#141414;color:#fff}.end .sub{color:#c9c9ce}.bf{margin-top:26px;background:#fff;color:#141414;border-radius:18px;padding:20px;max-width:620px}
-.bf label{font-weight:700;display:block;margin-bottom:8px}.bf textarea{width:100%;font:400 17px/1.5 Onest,system-ui,sans-serif;border:1.5px solid #c9c9cf;border-radius:12px;padding:12px;min-height:182px;color:#141414;background:#fff;resize:vertical}
-.bf .btn{width:100%;margin-top:12px}.bf p{color:#55555b;font-size:15px;margin-top:10px}
-footer{background:#141414;color:#c9c9ce;padding:0 0 30px}footer a{color:#fff;margin-right:22px}
-@media(min-width:860px){.end .w,footer .w{text-align:center}.end .sub{margin-left:auto;margin-right:auto}.bf{margin-left:auto;margin-right:auto}.bf label,.bf textarea{text-align:left}footer a{margin:0 11px}}
+.hero{width:100%;flex:1;display:flex;flex-direction:column;min-height:0;padding-bottom:18px}
+.hero h1{margin-top:12px}.hero p{font-size:clamp(16px,.35vw + 15px,19px);line-height:1.5;color:#2f2f34;margin-top:14px;max-width:46ch;text-wrap:balance}
+.pic{flex:1 1 0;min-height:104px;margin:0 -14px 8px;background:url(/assets/partners/puzzle.webp) center/contain no-repeat}
+.act{display:flex;flex-direction:column;gap:10px}
+@media(max-height:620px){.act .btn{min-height:48px}}
+@media(min-width:860px){.top{min-height:0}.hero{padding-top:20px;padding-bottom:28px;display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:32px}.hero .t{grid-row:2;grid-column:1}.hero h1{margin-top:0}.hero p{margin-top:20px}.act{grid-row:3;grid-column:1;flex-direction:row;gap:12px;margin-top:28px}.pic{grid-row:1/5;grid-column:2;min-height:0;aspect-ratio:886/712;align-self:center;margin:0 -12px 0 0}}
+@media(min-width:600px) and (max-width:859px){.act{flex-direction:row}.top{min-height:0}.pic{flex:none;height:400px}}
+section{padding:28px 0}@media(min-width:860px){section{padding:32px 0}}section:has(+.end){padding-bottom:var(--s5)}
+.duo{display:grid;gap:var(--s4);margin-top:var(--s3)}.duo h3{font-size:clamp(22px,1vw + 18px,28px);font-weight:800;letter-spacing:-.02em;padding-top:14px;border-top:3px solid var(--ink)}.duo .me h3{color:var(--blue);border-color:var(--blue)}
+.duo ul{list-style:none;margin:12px 0 0;padding:0}.duo li{padding:13px 0;border-top:1px solid var(--rule);line-height:1.4}
+@media(min-width:760px){.duo{grid-template-columns:1fr 1fr;gap:var(--gap)}}
+.demo{display:grid;gap:var(--s4);margin-top:var(--s3)}.vid{max-width:300px;width:100%;margin:0 auto;text-align:center}.vid img{cursor:pointer}
+.demo video,.vid img{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:20px;background:#e9e6df;margin:0 auto}
+.pl{background:none;border:0;padding:0 8px;margin-top:6px;font:600 16px Onest,system-ui,sans-serif;color:var(--blue);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media(min-width:760px){.demo{grid-template-columns:minmax(230px,300px) 1fr;gap:var(--gap);align-items:center}}
+ol.st{margin:0;padding:0;list-style:none;counter-reset:s}ol.st li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;padding:16px 0;border-top:1px solid var(--rule)}ol.st li:before{content:counter(s);font-size:32px;line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--blue)}ol.st b{display:block;font-size:clamp(18px,.4vw + 16.4px,21px);line-height:1.3;font-weight:700;letter-spacing:-.01em}ol.st span{display:block;color:var(--soft);margin-top:4px;line-height:1.45}
+.go{margin-top:12px}.go .btn{width:100%}@media(min-width:600px){.go .btn{width:auto;min-width:240px}}
+.more{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:10px}
+.cal{margin:var(--s3) 0 0;border-top:3px solid var(--ink)}.cal div{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid var(--rule)}.cal dt{color:var(--soft);font-size:var(--aux);line-height:1.4}.cal dd{margin:0;font-weight:700;font-size:clamp(20px,.9vw + 16.6px,27px);line-height:1.2;letter-spacing:-.02em;text-wrap:balance}.cal .r dd span{font-weight:500}
+@media(min-width:760px){.cal div{grid-template-columns:1fr 2fr;gap:var(--s3);align-items:baseline;padding:15px 0}.cal dt{font-size:17px}}
+.note{color:var(--soft);font-size:var(--aux);line-height:1.5;margin-top:14px;max-width:68ch}
+.eco{display:grid;gap:var(--s3);margin-top:20px}.sum{background:var(--ink);color:#fff;border-radius:20px;padding:20px 22px 24px;font-variant-numeric:tabular-nums}.sum div{display:flex;justify-content:space-between;gap:var(--s2);padding:13px 0;border-bottom:1px solid #ffffff3d;color:#dcdce0}.sum div span:last-child{white-space:nowrap;color:#fff;font-weight:600}
+.sum div.tot{display:block;border:0;padding:18px 0 0;color:#fff;font-weight:600}.sum div.tot span{display:block}.sum div.tot span:last-child{font-size:clamp(48px,13.4vw,76px);line-height:1;font-weight:800;letter-spacing:-.045em;margin:8px 0 0 -.07em}
+@media(min-width:760px){.eco{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:20px var(--gap)}.sum{grid-column:2;grid-row:1/3;align-self:start}.eco>.k{align-self:end}.sum{padding:24px 32px 32px}.sum div.tot span:last-child{font-size:clamp(44px,6vw,76px)}}
+.calc{max-width:62ch}
+.fm{display:grid;margin-top:var(--s3)}.fm article{padding:16px 0 18px;border-top:1px solid var(--rule)}.fm p{color:var(--soft);margin-top:6px;line-height:1.5}.fm i{font-style:normal;color:var(--soft);font-weight:600;font-size:var(--aux);line-height:1.4;display:block;margin-bottom:4px}
+.fm.big h3{font-size:clamp(23px,1vw + 19px,30px);font-weight:800;letter-spacing:-.025em}.fm .wl{border-top:3px solid var(--blue)}.fm .wl h3,.fm .wl i{color:var(--blue)}
+.pr{margin-top:14px!important}h3.h{margin-top:28px}
+@media(min-width:760px){.fm{grid-template-columns:repeat(3,1fr);gap:0 var(--s4)}.fm.big article{border-top:3px solid var(--ink)}.fm.big .wl{border-color:var(--blue)}}
+@media(min-width:960px){.pr{display:grid;grid-template-columns:repeat(5,1fr);gap:0 var(--s3)}ol.pr li{display:block}ol.pr b{margin-top:12px}}
+.end{background:var(--ink);color:#fff;padding:48px 0 40px}.end .sub{color:#dcdce0}.bf{margin-top:var(--s3);background:#fff;color:var(--ink);border-radius:20px;padding:20px;max-width:680px}
+.bf label{font-weight:700;display:block;margin-bottom:10px}.bf textarea{display:block;width:100%;font:400 17px/1.6 Onest,system-ui,sans-serif;border:1.5px solid #85858c;border-radius:12px;padding:14px 16px;min-height:196px;color:var(--ink);background:#fff;resize:vertical}.bf textarea:focus{outline:3px solid var(--blue);outline-offset:0;border-color:var(--blue)}
+.bf .btn{width:100%;margin-top:14px}.bf p{color:var(--soft);font-size:var(--aux);line-height:1.5;margin-top:12px}
+footer{background:var(--ink);color:#dcdce0;padding:0 0 28px;font-size:var(--aux)}footer a{color:#fff;margin-right:22px;font-size:16px}footer p{margin-top:6px}
+@media(min-width:760px){.end{padding:56px 0 40px}.end .w,footer .w{text-align:center}.end .sub,.bf{margin-left:auto;margin-right:auto}.bf{padding:28px}.bf label,.bf textarea{text-align:left}footer a{margin:0 11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -80,7 +88,7 @@ footer{background:#141414;color:#c9c9ce;padding:0 0 30px}footer a{color:#fff;mar
 <div class="t"><h1>Ваші клієнти.<br>Наш продакшн.<br><em>Спільний прибуток.</em></h1>
 <p>Акції-ігри під ключ для клієнтів SMM‑фахівців, таргетологів та агенцій. Без дизайнерів, розробників і відеомейкерів у штаті.</p></div>
 <div class="pic" role="img" aria-label="Дві деталі пазла, синя й біла, з’єднуються"></div>
-<div class="act"><a class="btn" href="#contact">Обговорити партнерство</a><a class="lnk" href="#demo">Подивитися демо</a></div>
+<div class="act"><a class="btn" href="#contact">Обговорити партнерство</a><a class="btn alt" href="#demo">Подивитися демо</a></div>
 </main>
 </div>
 
@@ -94,23 +102,23 @@ footer{background:#141414;color:#c9c9ce;padding:0 0 30px}footer a{color:#fff;mar
 <p class="sub">Це демонстрація на вигаданій студії манікюру, а не комерційний кейс. Гру, вигляд і подарунки робимо під вашого клієнта.</p>
 <div class="demo"><div class="vid"><img id="cover" src="/assets/partners/reel-poster.jpg" width="720" height="1280" alt="Гра «Снігова куля з подарунком»"><button class="lnk pl" id="play" type="button">Дивитися ролик, 32 секунди</button></div>
 <div><ol class="st"><li><div><b>Людина відкриває посилання</b><span>Зі сторіс, шапки профілю, реклами чи QR-коду.</span></div></li><li><div><b>Струшує кулю й обирає лист</b><span>У листі подарунок від бізнесу: знижка, сертифікат або послуга.</span></div></li><li><div><b>Залишає ім’я та номер</b><span>Заявка одразу з’являється в таблиці.</span></div></li><li><div><b>Пише бізнесу в месенджер</b><span>Щоб записатися й забрати подарунок.</span></div></li></ol>
-<p style="margin-top:20px"><a class="btn" href="/cases/snizhna-kulya/">Зіграти самому</a></p>
+<p class="go"><a class="btn" href="/cases/snizhna-kulya/">Зіграти самому</a></p>
 <div class="more"><a class="lnk" href="/cases/koleso-3d/">3D-колесо</a><a class="lnk" href="/cases/koleso-podarunkiv/">Колесо подарунків</a><a class="lnk" href="/cases/lysty/">Листи з подарунками</a></div></div></div>
 </div></section>
 
 <section><div class="w"><h2>Привід для акції є цілий рік</h2>
-<dl class="cal"><div class="r"><dt>Грудень – січень</dt><dd><a href="/cases/snizhna-kulya/">Снігова куля</a>, готова до запуску</dd></div><div><dt>Лютий</dt><dd>Валентинка з подарунком</dd></div><div><dt>Березень – квітень</dt><dd>Весняний подарунок</dd></div><div><dt>Великдень</dt><dd>Великодня скринька</dd></div><div><dt>Червень – серпень</dt><dd>Літній скарб</dd></div><div><dt>Вересень – жовтень</dt><dd>Осінні сюрпризи</dd></div><div><dt>Листопад</dt><dd>Акція до Чорної п’ятниці</dd></div><div><dt>Будь-коли</dt><dd>Відкриття, день народження бренду, новий продукт</dd></div></dl>
+<dl class="cal"><div class="r"><dt>Грудень – січень</dt><dd><a href="/cases/snizhna-kulya/">Снігова куля</a><span>, готова до запуску</span></dd></div><div><dt>Лютий</dt><dd>Валентинка з подарунком</dd></div><div><dt>Березень – квітень</dt><dd>Весняний подарунок</dd></div><div><dt>Великдень</dt><dd>Великодня скринька</dd></div><div><dt>Червень – серпень</dt><dd>Літній скарб</dd></div><div><dt>Вересень – жовтень</dt><dd>Осінні сюрпризи</dd></div><div><dt>Листопад</dt><dd>Акція до Чорної п’ятниці</dd></div><div><dt>Будь-коли</dt><dd>Відкриття, день народження бренду, новий продукт</dd></div></dl>
 <p class="note">Колесо й листи теж готові та підходять до будь-якого сезону. Решта ігор у календарі поки що концепції: робимо їх під замовлення.</p>
 </div></section>
 
 <section><div class="w"><h2>Скільки заробляєте ви</h2>
 <div class="eco"><div><p>Ви купуєте виробництво й самі вирішуєте, скільки коштує кампанія для клієнта: з вашою стратегією, запуском і веденням.</p><p class="note">Приклад умовний, до податків і ваших витрат. Партнерський прайс надішлю в Telegram.</p></div>
-<div class="sum"><div><span>Кампанія для клієнта</span><span>3 000 грн</span></div><div><span>Виробництво</span><span>1 500 грн</span></div><div><span>Залишається вам</span><span>1 500 грн</span></div></div></div>
-<p style="margin-top:30px;max-width:62ch">А щоб клієнту було легше погодитися, порахуйте разом із ним, скільки людей має прийти, щоб акція окупилася.</p><a class="lnk" href="/tools/roi-calculator/">Відкрити калькулятор</a>
+<div class="sum"><div><span>Кампанія для клієнта</span><span>3 000 грн</span></div><div><span>Виробництво</span><span>1 500 грн</span></div><div class="tot"><span>Залишається вам</span><span>1 500 грн</span></div></div>
+<div class="k"><p class="calc">А щоб клієнту було легше погодитися, порахуйте разом із ним, скільки людей має прийти, щоб акція окупилася.</p><a class="lnk" href="/tools/roi-calculator/">Відкрити калькулятор</a></div></div>
 </div></section>
 
 <section><div class="w"><h2>Три формати співпраці</h2>
-<div class="fm"><article><i>Основний</i><h3>White Label</h3><p>Ви замовляєте виробництво за партнерською ціною та передаєте клієнту під своїм брендом.</p></article><article><i>Якщо не хочете вести проєкт</i><h3>Рекомендація</h3><p>Ви знайомите мене з клієнтом, далі веду я. Вашу винагороду погоджуємо до старту.</p></article><article><i>Для регулярних замовлень</i><h3>Постійний підряд</h3><p>Узгоджені ціни й строки, резерв часу під ваші проєкти.</p></article></div>
+<div class="fm big"><article class="wl"><i>Основний</i><h3>White Label</h3><p>Ви замовляєте виробництво за партнерською ціною та передаєте клієнту під своїм брендом.</p></article><article><i>Якщо не хочете вести проєкт</i><h3>Рекомендація</h3><p>Ви знайомите мене з клієнтом, далі веду я. Вашу винагороду погоджуємо до старту.</p></article><article><i>Для регулярних замовлень</i><h3>Постійний підряд</h3><p>Узгоджені ціни й строки, резерв часу під ваші проєкти.</p></article></div>
 <h3 class="h">Як проходить робота</h3>
 <ol class="st pr"><li><div><b>Бриф</b><span>Ніша, подарунки, строки.</span></div></li><li><div><b>Ціна</b><span>Фіксуємо обсяг, правки й оплату.</span></div></li><li><div><b>Виробництво</b><span>Гра, ролик, таблиця.</span></div></li><li><div><b>Перевірка</b><span>Ви дивитеся й даєте правки одним списком.</span></div></li><li><div><b>Передача</b><span>Посилання, файли, коротка інструкція.</span></div></li></ol>
 </div></section>
@@ -128,7 +136,7 @@ footer{background:#141414;color:#c9c9ce;padding:0 0 30px}footer a{color:#fff;mar
 <a class="btn" id="send" href="https://t.me/YuriiDigital2026" target="_blank" rel="noopener">Написати в Telegram</a>
 <p id="hint" role="status">Текст відкриється в чаті зі мною, надсилаєте ви самі. Сторінка нічого не зберігає.</p></div>
 </div></section>
-<footer><div class="w"><a class="lnk" href="/">Головна</a><a class="lnk" href="https://t.me/YuriiDigital2026">Telegram</a><p style="margin-top:8px">Юрій, Yurii Digital. Дніпро, працюю по всій Україні.</p></div></footer>
+<footer><div class="w"><a class="lnk" href="/">Головна</a><a class="lnk" href="https://t.me/YuriiDigital2026">Telegram</a><p>Юрій, Yurii Digital. Дніпро, працюю по всій Україні.</p></div></footer>
 <script>
 const m=document.getElementById('msg'),a=document.getElementById('send');
 const u=()=>a.href='https://t.me/YuriiDigital2026?text='+encodeURIComponent(m.value.trim());
