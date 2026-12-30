@@ -43,6 +43,7 @@ details{border-top:1px solid #eeede8;padding-top:6px}summary{cursor:pointer;font
 .big{font-size:clamp(38px,9vw,54px);line-height:1.1;font-weight:800;letter-spacing:-.025em;margin:4px 0 8px;font-variant-numeric:tabular-nums}
 .say{margin:0 0 18px;font-size:18px;line-height:1.4}.rows{margin:0;border-top:1px solid #ffffff33}.rows div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #ffffff33}.rows dt{color:#d5dcff}.rows dd{margin:0;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:18px;border:0;border-radius:13px;background:#fff;color:#1b2d8f;font:700 16px Onest,sans-serif;cursor:pointer;text-align:center;text-decoration:none;padding:8px 14px}
+.btn.alt{background:none;color:#fff;border:1.5px solid #ffffff66;margin-top:10px}.hint{margin:12px 0 0;font-size:15px;line-height:1.4;color:#d5dcff}
 .cta{margin-top:18px;display:grid;gap:14px}.cta h2{font-size:24px;line-height:1.2;margin:0;letter-spacing:-.015em}.cta p{margin:0;color:#55555b}.cta .btn{background:#2b4bff;color:#fff;margin:0}.cta a.l{color:#1f3be0;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 .client .own{display:none}
 </style>
@@ -62,7 +63,7 @@ details{border-top:1px solid #eeede8;padding-top:6px}summary{cursor:pointer;font
 </section>
 <section class="out" aria-live="polite"><h2 id="t"></h2><div class="big" id="r"></div><p class="say" id="s"></p>
 <dl class="rows"><div><dt>Прийдуть за подарунком</dt><dd id="o1"></dd></div><div><dt>З них завдяки акції</dt><dd id="o2"></dd></div><div><dt>Дохід від них після собівартості</dt><dd id="o3"></dd></div><div><dt>Подарунки</dt><dd id="o4"></dd></div><div><dt>Запуск акції</dt><dd id="o5"></dd></div></dl>
-<button class="btn" id="cp" type="button">Скопіювати посилання з цими цифрами</button></section>
+<button class="btn" id="cp" type="button">Скопіювати картинку</button><button class="btn alt" id="dl" type="button">Завантажити картинку</button><p class="hint" id="hp" role="status">Вставте її в месенджер або лист. На картинці лише цифри, без посилань і контактів.</p></section>
 </div>
 <p class="note">Стартові цифри умовні, замініть їх своїми. Це прогноз, а не гарантія: скільки людей зіграє і прийде, залежить від вашої аудиторії. Повторні візити не враховано.</p>
 <section class="box cta own"><h2>Хочете таку акцію для свого бізнесу чи клієнта?</h2><p>Роблю гру з подарунками під ключ: ваш стиль, ваші подарунки й таблиця заявок.</p><a class="btn" href="https://t.me/YuriiDigital2026">Написати в Telegram</a><a class="l" href="/cases/snizhna-kulya/">Спочатку зіграти самому</a></section>
@@ -88,7 +89,25 @@ $("chips").onclick=e=>{const k=e.target.closest("button");if(k){chip(k.textConte
 $("fields").oninput=()=>{chip();draw()};
 $("gb").oninput=()=>{let s=0,h=0;for(const r of $("gb").rows){const i=r.querySelectorAll("input");s+=i[1].value*i[2].value;h+=+i[2].value}const ok=Math.abs(h-100)<.01,e=$("gn");e.className="note"+(ok?"":" bad");e.textContent=ok?`Середній подарунок: ${grn(s/100)}. Підставлено в розрахунок.`:`Сума шансів має бути 100%, зараз ${+h.toFixed(2)}%.`;if(ok){$("g").value=Math.round(s/100);chip();draw()}};
 $("gn").textContent="Змініть назви, ціни або шанси, і середня вартість порахується сама.";
-$("cp").onclick=async()=>{const v=val(),u=location.origin+location.pathname+"#k=1&"+F.map(f=>f[0]+"="+v[f[0]]).join("&"),b=$("cp");try{await navigator.clipboard.writeText(u);b.textContent="Скопійовано"}catch(e){prompt("Скопіюйте посилання:",u)}setTimeout(()=>b.textContent="Скопіювати посилання з цими цифрами",2200)};
+async function pic(){try{await Promise.all([400,500,600,700,800].map(w=>document.fonts.load(w+" 40px Onest","Аіgr0")))}catch(e){}
+const W=1080,P=56,I=P+48,c=document.createElement("canvas"),k=c.getContext("2d"),v=val(),nb=x=>x.toLocaleString("uk-UA",{maximumFractionDigits:2});
+const ft=(w,z)=>k.font=`${w} ${z}px Onest,system-ui,sans-serif`;
+const lines=(t,m)=>{const o=[];let l="";for(const w of t.split(" ")){const n=l?l+" "+w:w;if(l&&k.measureText(n).width>m){o.push(l);l=w}else l=n}o.push(l);return o};
+const card=[["o1","Прийдуть за подарунком"],["o2","З них завдяки акції"],["o3","Дохід від них після собівартості"],["o4","Подарунки"],["o5","Запуск акції"]].map(x=>[x[1],$(x[0]).textContent]);
+const inp=[["Скільки людей зіграє",nb(v.n)],["Скільки з них прийде",nb(v.p)+" %"],["Прийшли б і без акції",nb(v.b)+" %"],["Середній чек",nb(v.c)+" грн"],["Собівартість послуги",nb(v.m)+" %"],["Середній подарунок",nb(v.g)+" грн"]];
+const paint=go=>{let y=P;const T=(t,x,b,f,al)=>{if(go){k.fillStyle=f;k.textAlign=al||"left";k.fillText(t,x,b)}};
+const row=(q,x1,x2,cl,cv,ln)=>{ft(400,32);T(q[0],x1,y+45,cl);ft(600,32);T(q[1],x2,y+45,cv,"right");y+=68;if(go){k.fillStyle=ln;k.fillRect(x1,y-1,x2-x1,2)}};
+ft(800,58);for(const l of lines("Чи окупиться акція з\u00a0подарунками?",W-2*P)){T(l,P,y+56,"#141414");y+=66}y+=26;
+ft(500,36);const say=lines($("s").textContent,W-2*I),top=y,h=48+44+118+say.length*48+26+card.length*68+36;if(go){k.fillStyle="#1b2d8f";k.beginPath();k.roundRect(P,top,W-2*P,h,36);k.fill()}
+y+=48;ft(500,34);T($("t").textContent,I,y+32,"#d5dcff");y+=44;let z=104;ft(800,z);while(k.measureText($("r").textContent).width>W-2*I&&z>40)ft(800,z-=4);T($("r").textContent,I,y+94,"#fff");y+=118;
+ft(500,36);for(const l of say){T(l,I,y+36,"#fff");y+=48}y+=26;if(go){k.fillStyle="#ffffff33";k.fillRect(I,y-1,W-2*I,2)}for(const q of card)row(q,I,W-I,"#d5dcff","#fff","#ffffff33");y=top+h+44;
+ft(700,36);T("Цифри для розрахунку",P,y+34,"#141414");y+=56;for(const q of inp)row(q,P,W-P,"#55555b","#141414","#e0dfd9");y+=24;
+ft(400,27);for(const l of lines("Це прогноз, а не гарантія. Повторні візити не враховано.",W-2*P)){T(l,P,y+28,"#66666c");y+=38}return y+P-14};
+c.width=W;c.height=paint(false);k.fillStyle="#f6f5f1";k.fillRect(0,0,W,c.height);paint(true);return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error("png")),"image/png"))}
+const H0=$("hp").textContent;let tm;function tell(t){$("hp").textContent=t;clearTimeout(tm);tm=setTimeout(()=>$("hp").textContent=H0,6000)}
+async function save(){const u=URL.createObjectURL(await pic()),a=document.createElement("a");a.href=u;a.download="rozrahunok-akcii.png";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9000)}
+$("cp").onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({"image/png":pic()})]);tell("Картинку скопійовано. Відкрийте чат або лист і вставте її.")}catch(e){try{await save();tell("Цей браузер не дозволяє копіювати картинки, тому файл завантажено.")}catch(e){tell("Не вдалося створити картинку. Зробіть, будь ласка, знімок екрана.")}}};
+$("dl").onclick=async()=>{try{await save();tell("Картинку завантажено.")}catch(e){tell("Не вдалося створити картинку. Зробіть, будь ласка, знімок екрана.")}};
 function start(){const q=new URLSearchParams(location.hash.slice(1));document.body.classList.toggle("client",q.get("k")=="1");if(F.every(f=>q.has(f[0])&&isFinite(q.get(f[0]))))put(F.map(f=>+q.get(f[0])));else{chip("Манікюр");put(N["Манікюр"])}}
 onhashchange=start;start();
 </script>
