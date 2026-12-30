@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Чи окупиться акція-гра? Калькулятор | Yurii Digital</title>
+<meta name="description" content="Підставте свій середній чек і вартість подарунків. Калькулятор покаже, скільки клієнтів потрібно, щоб акція окупилася.">
+<link rel="canonical" href="https://yuriisites.github.io/tools/roi-calculator/">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://yuriisites.github.io/tools/roi-calculator/">
+<meta property="og:title" content="Чи окупиться акція-гра? Порахуйте на своїх цифрах">
+<meta property="og:description" content="Підставте середній чек і вартість подарунків. Калькулятор покаже, скільки клієнтів потрібно, щоб акція окупилася.">
+<meta property="og:image" content="https://yuriisites.github.io/assets/og/tool-roi.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Калькулятор акції з подарунками">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yuriisites.github.io/assets/og/tool-roi.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f1;color:#141414;font:400 17px/1.5 Onest,system-ui,sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:22px 18px 56px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:600;min-height:44px}.brand img{width:30px;border-radius:7px}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.08;letter-spacing:-.025em;margin:22px 0 12px;font-weight:800;text-wrap:balance}
+.lead{margin:0 0 24px;max-width:58ch;color:#55555b}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.chips button{font:500 15px Onest,sans-serif;min-height:44px;padding:0 16px;border:1px solid #cfcfd4;border-radius:99px;background:#fff;color:#141414;cursor:pointer}.chips button[aria-pressed=true]{background:#141414;color:#fff;border-color:#141414}
+.g{display:grid;gap:18px}@media(min-width:820px){.g{grid-template-columns:1.08fr 1fr;align-items:start}.out{position:sticky;top:18px}}
+.box{background:#fff;border:1px solid #e4e3de;border-radius:18px;padding:20px}
+.f{display:grid;grid-template-columns:1fr 132px;gap:4px 14px;align-items:center;padding:11px 0;border-top:1px solid #eeede8}.f:first-child{border:0;padding-top:0}
+.f b{display:block;font-weight:600;line-height:1.3}.f small{display:block;color:#66666c;font-size:14px;line-height:1.35;margin-top:2px}
+.i{position:relative}.i input{width:100%;height:48px;font:600 18px Onest,sans-serif;color:#1f3be0;border:1.5px solid #c9cfe6;border-radius:11px;padding:0 44px 0 12px;background:#fff;appearance:textfield;-moz-appearance:textfield}.i input::-webkit-inner-spin-button{appearance:none}.i span{position:absolute;right:12px;top:13px;color:#66666c;font-size:15px;pointer-events:none}
+:focus-visible{outline:3px solid #2b4bff66;outline-offset:2px}
+details{border-top:1px solid #eeede8;padding-top:6px}summary{cursor:pointer;font-weight:600;color:#1f3be0;min-height:44px;display:flex;align-items:center}
+.gt{width:100%;border-collapse:collapse}.gt th{text-align:left;font-weight:500;font-size:14px;color:#66666c;padding:2px 6px 6px 0}.gt td{padding:4px 6px 4px 0}.gt td:last-child,.gt th:last-child{padding-right:0}.gt input{width:100%;height:44px;font:500 16px Onest,sans-serif;border:1.5px solid #dcdce2;border-radius:9px;padding:0 9px;color:#141414}.gt td+td{width:82px}
+.note{font-size:15px;color:#55555b;margin:8px 0 0}.note.bad{color:#b3261e;font-weight:600}
+.out{background:#1b2d8f;color:#fff;border-radius:18px;padding:24px 22px}.out h2{font-size:17px;font-weight:500;margin:0;color:#d5dcff}
+.big{font-size:clamp(38px,9vw,54px);line-height:1.1;font-weight:800;letter-spacing:-.025em;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.say{margin:0 0 18px;font-size:18px;line-height:1.4}.rows{margin:0;border-top:1px solid #ffffff33}.rows div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #ffffff33}.rows dt{color:#d5dcff}.rows dd{margin:0;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:18px;border:0;border-radius:13px;background:#fff;color:#1b2d8f;font:700 16px Onest,sans-serif;cursor:pointer;text-align:center;text-decoration:none;padding:8px 14px}
+.cta{margin-top:18px;display:grid;gap:14px}.cta h2{font-size:24px;line-height:1.2;margin:0;letter-spacing:-.015em}.cta p{margin:0;color:#55555b}.cta .btn{background:#2b4bff;color:#fff;margin:0}.cta a.l{color:#1f3be0;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.client .own{display:none}
+</style>
+</head>
+<body>
+<div class="w">
+<a class="brand own" href="/"><img src="/apple-touch-icon.png" alt="" width="30" height="30">Yurii Digital</a>
+<h1>Чи окупиться акція з подарунками?</h1>
+<p class="lead">Підставте свої цифри й побачите, скільки клієнтів має прийти, щоб акція вийшла в плюс.</p>
+<div class="chips" id="chips" role="group" aria-label="Приклад для ніші"></div>
+<div class="g">
+<section class="box" aria-label="Ваші цифри">
+<div id="fields"></div>
+<details id="det"><summary>Порахувати середній подарунок за списком</summary>
+<table class="gt"><thead><tr><th>Подарунок<th>Ціна, грн<th>Шанс, %</thead><tbody id="gb"></tbody></table>
+<p class="note" id="gn" role="status"></p></details>
+</section>
+<section class="out" aria-live="polite"><h2 id="t"></h2><div class="big" id="r"></div><p class="say" id="s"></p>
+<dl class="rows"><div><dt>Прийдуть за подарунком</dt><dd id="o1"></dd></div><div><dt>З них завдяки акції</dt><dd id="o2"></dd></div><div><dt>Дохід від них після собівартості</dt><dd id="o3"></dd></div><div><dt>Подарунки</dt><dd id="o4"></dd></div><div><dt>Запуск акції</dt><dd id="o5"></dd></div></dl>
+<button class="btn" id="cp" type="button">Скопіювати посилання з цими цифрами</button></section>
+</div>
+<p class="note">Стартові цифри умовні, замініть їх своїми. Це прогноз, а не гарантія: скільки людей зіграє і прийде, залежить від вашої аудиторії. Повторні візити не враховано.</p>
+<section class="box cta own"><h2>Хочете таку акцію для свого бізнесу чи клієнта?</h2><p>Роблю гру з подарунками під ключ: ваш стиль, ваші подарунки й таблиця заявок.</p><a class="btn" href="https://t.me/YuriiDigital2026">Написати в Telegram</a><a class="l" href="/cases/snizhna-kulya/">Спочатку зіграти самому</a></section>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const F=[["n","Скільки людей зіграє","За весь час акції","люд."],["p","Скільки з них прийде","Частка тих, хто забере подарунок","%"],["b","Прийшли б і без акції","Частка ваших постійних клієнтів","%"],["c","Середній чек","Скільки платить клієнт за візит","грн"],["m","Собівартість послуги","Матеріали, робота, закупівля","%"],["g","Середній подарунок","У скільки він обходиться вам","грн"],["l","Запуск акції","Гра й реклама разом","грн"]];
+const N={"Манікюр":[100,20,20,650,40,81,2000],"Кав’ярня":[300,25,20,180,35,35,2000],"Барбершоп":[100,20,20,600,50,70,2000],"Автомийка":[150,20,20,500,45,60,2000]};
+const G=[["Сертифікат 50 грн",50,35],["Знижка 10%",65,30],["Зняття покриття",100,22],["Сертифікат 150 грн",150,12.5],["Манікюр",650,.5]];
+$("fields").innerHTML=F.map(f=>`<div class="f"><label for="${f[0]}"><b>${f[1]}</b><small>${f[2]}</small></label><div class="i"><input id="${f[0]}" type="number" inputmode="decimal" min="0"${f[3]=="%"?' max="100"':""} step="any"><span aria-hidden="true">${f[3]}</span></div></div>`).join("");
+$("chips").innerHTML=Object.keys(N).map(k=>`<button type="button" aria-pressed="false">${k}</button>`).join("");
+$("gb").innerHTML=G.map((g,i)=>`<tr><td><input aria-label="Назва подарунка ${i+1}" value="${g[0]}"><td><input aria-label="Ціна подарунка ${i+1}" type="number" min="0" step="any" value="${g[1]}"><td><input aria-label="Шанс подарунка ${i+1}" type="number" min="0" max="100" step="any" value="${g[2]}">`).join("");
+const num=x=>Math.round(x).toLocaleString("uk-UA"),grn=x=>num(x)+" грн";
+const kl=n=>{const a=n%10,b=n%100;return a==1&&b!=11?"клієнт":a>1&&a<5&&(b<12||b>14)?"клієнти":"клієнтів"};
+const val=()=>Object.fromEntries(F.map(f=>{let v=Math.max(0,parseFloat($(f[0]).value)||0);if(f[3]=="%")v=Math.min(100,v);return[f[0],v]}));
+function calc(v){const come=Math.round(v.n*v.p/100),one=v.c*(1-v.m/100),fresh=come*(1-v.b/100),inc=fresh*one,gifts=come*v.g,unit=one*(1-v.b/100)-v.g;return{come,fresh,inc,gifts,total:inc-gifts-v.l,need:unit>0?Math.ceil(v.l/unit-1e-9):null}}
+function draw(){const v=val(),x=calc(v),t=Math.round(x.total);$("t").textContent=t<0?"Акція піде в мінус":t>0?"Акція принесе":"Акція вийде в нуль";$("r").textContent=grn(Math.abs(t));
+$("s").textContent=x.need===null?"За таких цифр акція не окупиться, скільки б людей не прийшло. Спробуйте дешевші подарунки.":x.need===0?"Витрат на запуск немає, тож кожен клієнт одразу в плюс.":`Щоб окупитися, потрібно, аби прийшло щонайменше ${num(x.need)} ${kl(x.need)}. За вашим прогнозом буде ${num(x.come)}.`;
+$("o1").textContent=num(x.come);$("o2").textContent=num(x.fresh);$("o3").textContent=grn(x.inc);$("o4").textContent="− "+grn(x.gifts);$("o5").textContent="− "+grn(v.l)}
+function put(a){F.forEach((f,i)=>$(f[0]).value=a[i]);draw()}
+function chip(k){[...$("chips").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent==k))}
+$("chips").onclick=e=>{const k=e.target.closest("button");if(k){chip(k.textContent);put(N[k.textContent])}};
+$("fields").oninput=()=>{chip();draw()};
+$("gb").oninput=()=>{let s=0,h=0;for(const r of $("gb").rows){const i=r.querySelectorAll("input");s+=i[1].value*i[2].value;h+=+i[2].value}const ok=Math.abs(h-100)<.01,e=$("gn");e.className="note"+(ok?"":" bad");e.textContent=ok?`Середній подарунок: ${grn(s/100)}. Підставлено в розрахунок.`:`Сума шансів має бути 100%, зараз ${+h.toFixed(2)}%.`;if(ok){$("g").value=Math.round(s/100);chip();draw()}};
+$("gn").textContent="Змініть назви, ціни або шанси, і середня вартість порахується сама.";
+$("cp").onclick=async()=>{const v=val(),u=location.origin+location.pathname+"#k=1&"+F.map(f=>f[0]+"="+v[f[0]]).join("&"),b=$("cp");try{await navigator.clipboard.writeText(u);b.textContent="Скопійовано"}catch(e){prompt("Скопіюйте посилання:",u)}setTimeout(()=>b.textContent="Скопіювати посилання з цими цифрами",2200)};
+function start(){const q=new URLSearchParams(location.hash.slice(1));document.body.classList.toggle("client",q.get("k")=="1");if(F.every(f=>q.has(f[0])&&isFinite(q.get(f[0]))))put(F.map(f=>+q.get(f[0])));else{chip("Манікюр");put(N["Манікюр"])}}
+onhashchange=start;start();
+</script>
+</body>
+</html>
